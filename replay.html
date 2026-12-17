@@ -852,7 +852,7 @@ $('deleteProfileForm').addEventListener('submit',event => {
     saveProfiles(remaining);
     localStorage.removeItem(profileKey(STORAGE,removed));
     localStorage.removeItem(profileKey(PLAYER_KEY,removed));
-    for (const key of ['opening-bell-tracker-v1:', 'opening-bell-tracker-feed-v1:', 'opening-bell-portfolio-layout-v1:']) localStorage.removeItem(key + removed.id);
+    for (const key of ['opening-bell-tracker-v1:', 'opening-bell-tracker-feed-v1:', 'opening-bell-portfolio-layout-v1:', 'opening-bell-tracker-visit-v1:']) localStorage.removeItem(key + removed.id);
   } catch {
     $('deleteProfileFeedback').textContent = 'Browser storage is unavailable. The save could not be cleared.';
     return;

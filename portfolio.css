@@ -21,3 +21,11 @@ button[hidden],p[hidden],div[hidden]{display:none}.dashboard{grid-template-colum
   padding-inline: 2px;
   white-space: nowrap;
 }
+
+.price-date{margin-bottom:10px}.visit-recap,.stock-explore{margin-top:10px;border-top:1px solid var(--line);padding-top:9px;font-size:14px}
+.visit-recap summary,.stock-explore summary{font-weight:700;cursor:pointer}
+.visit-recap ul,.quick-movers{margin:7px 0;padding-left:18px}.visit-recap li+li,.quick-movers li+li{margin-top:5px}
+.quick-movers li button{margin-inline-start:6px}.first-buy{margin:5px 0 0}
+#buyGuide{width:min(460px,calc(100% - 24px));border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);padding:19px}
+#buyGuide::backdrop{background:#2c0d2a95}
+#buyGuide form{display:grid;gap:9px}#buyGuide p{margin:4px 0}.guide-fields>label{flex:1 1 125px}.guide-actions{justify-content:flex-end}
