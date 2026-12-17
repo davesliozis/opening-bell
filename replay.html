@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Replay the U.S. stock market one session at a time with a virtual $10,000 cash account.">
+<link rel="canonical" href="https://davesliozis.github.io/opening-bell/replay.html">
+<link rel="apple-touch-icon" sizes="180x180" href="https://davesliozis.github.io/opening-bell/opening-bell-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opening Bell">
+<meta property="og:title" content="Opening Bell">
+<meta property="og:description" content="Start with $10,000 in virtual cash, replay 40 real trading sessions, and compete with friends.">
+<meta property="og:url" content="https://davesliozis.github.io/opening-bell/replay.html">
+<meta property="og:image" content="https://davesliozis.github.io/opening-bell/opening-bell-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Opening Bell title and a bell emoji on a dark green stock chart.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Opening Bell — Stock Market Replay</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ed;--white:#fffefa;--ink:#18241e;--muted:#58655d;--line:#dfdfd4;--dark:#142a22;--mint:#d8edc1;--green:#21623d;--red:#a73833;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px}button,input,select{font:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}a{color:inherit;text-underline-offset:3px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #4e9669;outline-offset:3px}button{color:inherit}h1,h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.035em}header{background:var(--dark);color:#f1f7ea;border-bottom:1px solid #30493a}.top{max-width:1280px;margin:auto;padding:15px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.04em}.mark{background:var(--mint);color:var(--dark);width:33px;height:33px;border-radius:8px;display:grid;place-items:center}.mark span{display:flex;align-items:end;gap:3px;height:14px}.mark i{width:3px;background:currentColor;border-radius:1px}.mode{font:12px var(--mono);color:#d6e0d4;letter-spacing:.035em}.wrap{max-width:1280px;margin:auto;padding:29px 28px 36px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:21px}.intro h1{font-family:Georgia,serif;font-size:clamp(39px,6vw,62px);line-height:1;letter-spacing:-.065em;font-weight:500;margin-bottom:8px}.intro p{color:var(--muted);font-size:15px}.button{border:1px solid var(--line);border-radius:8px;background:var(--white);font-weight:650;padding:9px 13px;white-space:nowrap}.primary{background:var(--mint);border-color:transparent;color:#142a22}.primary:hover:enabled{background:#c8e4ad}.session{background:var(--dark);color:#f5f8f0;border-radius:13px;display:grid;grid-template-columns:1fr minmax(154px,30%) auto;align-items:center;gap:22px;padding:15px 19px;margin-bottom:13px}.eyebrow{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block}.session .eyebrow,.session small{color:#c6d9c7}.session strong{font-size:18px;display:block;margin-top:4px}.session small{font-size:13px}.session button{padding:11px 16px}.session-progress{display:grid;gap:6px}.meter{height:5px;background:#3a5146;border-radius:12px;overflow:hidden}.meter i{display:block;height:100%;background:var(--mint);transition:width .2s}.metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:14px}.metric{padding:13px 17px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric strong{display:block;font-size:clamp(18px,2.6vw,27px);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:3px 0}.metric small,.subtle{color:var(--muted);font-size:13px}.gain{color:var(--green)!important}.loss{color:var(--red)!important}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px, 360px);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;min-width:0}.pad{padding:17px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabs{display:flex;gap:3px;background:#edeee6;padding:3px;border-radius:8px;align-items:center}.tabs button{background:transparent;border:0;border-radius:6px;font-weight:650;font-size:13px;padding:6px 10px;white-space:nowrap}.tabs button[aria-pressed=true]{background:var(--white);box-shadow:0 1px 3px #18241e24}.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:9px;color:var(--muted);font-size:13px;min-height:24px}.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{display:block;width:13px;height:3px;background:#21623d;border-radius:2px}.legend .benchmark{background:#987020}.chartbox{height:186px;margin-top:4px;position:relative}.chartbox canvas{width:100%;height:100%;display:block}.hover{position:absolute;right:3px;top:0;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:4px 7px;font-size:12px;pointer-events:none}
+.table-wrap{overflow-x:auto}.table-title{padding:15px 17px 10px}.table-title span{color:var(--muted);font-size:13px}.filter{width:155px;max-width:48%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--white)}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:9px 12px;border-top:1px solid #e9e9e0}th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:#f8f8f2}th:first-child,td:first-child{padding-left:17px}th:last-child,td:last-child{padding-right:17px}.num{text-align:right;font-variant-numeric:tabular-nums}.symbol{font-weight:800;letter-spacing:.015em}.company{display:block;color:var(--muted);font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis}.market td{padding-top:6px;padding-bottom:6px}.market tr.selected td{background:#f0f5e8}.ticker{background:transparent;border:0;text-align:left;padding:2px 0}.ticker:hover .symbol{text-decoration:underline;text-underline-offset:3px}.trade{background:#fffefa;border:1px solid #cfdacf;padding:5px 9px;border-radius:6px;font-size:13px;font-weight:650}.trade:hover,.button:hover:enabled{border-color:#76917b}.spark{width:63px;height:21px;vertical-align:middle;display:inline-block}.empty{color:var(--muted);font-size:14px;padding:15px 17px;line-height:1.55}.ticket-top{margin:11px 0 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;gap:6px}.ticket-top strong{font-size:17px}.ticket-top .num strong{font-size:19px;letter-spacing:-.04em}.ticket-top small{font-size:12px;display:block}.side{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;background:#fffefa;color:var(--ink)}.field input:disabled,.field select:disabled{opacity:.65}.limit{margin-top:9px}.order-meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font:13px var(--mono)}.order-submit{background:var(--dark);color:#fff;border:1px solid transparent;border-radius:8px;width:100%;padding:10px;margin-top:9px;font-weight:700}.order-submit:hover:enabled{background:#254436}.feedback{margin-top:7px;line-height:1.4;font-size:13px;color:var(--muted)}.feedback.error{color:var(--red);font-weight:650}.activity{list-style:none;margin:0;padding:0}.activity li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 17px;border-top:1px solid #e9e9e0}.activity .text{min-width:0}.activity small{display:block;color:var(--muted);margin-top:2px;font-size:12px}.activity .tag{color:var(--green);font-size:13px;font-weight:700}.activity .neutral{color:var(--muted)}.activity .summary{padding:10px 17px}.cancel{border:1px solid var(--line);border-radius:6px;background:var(--white);padding:4px 8px;font-size:12px}.rule summary{padding:14px 17px;cursor:pointer;font-weight:650}.rules{padding:0 17px 15px;color:var(--muted);font-size:14px;line-height:1.55}.rules ul{margin:5px 0 9px;padding-left:19px}.rules li+li{margin-top:5px}.foot{margin-top:15px;font-size:13px;color:var(--muted)}.mono{font-family:var(--mono)}.no-wrap{white-space:nowrap}dialog{width:min(94vw,400px);padding:22px;border:1px solid var(--line);border-radius:13px;background:var(--white);color:var(--ink)}dialog::backdrop{background:#142a22a0}dialog p{margin:8px 0 16px;color:var(--muted);line-height:1.5}dialog form{display:flex;justify-content:flex-end;gap:8px}.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr) minmax(270px,300px)}.top,.wrap{padding-left:16px;padding-right:16px}.sparkcol{display:none}.company{max-width:105px}}
+@media(max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}.main-stack,.side-stack{display:contents}.overview{order:0}.market-card{order:1}.ticket{order:2}.positions{order:3}.orders{order:4}.rule{order:5}.intro{align-items:start}.intro p{max-width:32ch}.intro .button{font-size:13px}.session{grid-template-columns:1fr auto;gap:10px;padding:12px}.session-progress{grid-row:2;grid-column:1/-1}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(3){border-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}.company{max-width:110px}.mode{font-size:11px}.chartbox{height:160px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.sparkcol{width:120px}.spark-thumb{display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#f8f8f0;padding:2px 5px}.spark-thumb:hover{border-color:#76917b}.spark{width:86px;height:28px}.stockman{background:#edf3e6}.stockman-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.stockman-icon{width:41px;height:41px;display:grid;place-items:center;background:#d8edc1;border:1px solid #aec7a0;border-radius:50%;font-size:23px;flex:none}.stockman h2{font-family:Georgia,serif;font-size:25px;font-weight:600}.stockman-copy{color:var(--muted);font-size:13px;line-height:1.45}.stockman ul{list-style:none;margin:9px 0 0;padding:0}.stockman li+li{border-top:1px solid #d4dfce}.stockman-pick{width:100%;background:transparent;border:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 3px;text-align:left;border-radius:5px}.stockman-pick:hover{background:#dcead4}.stockman-pick strong{font-size:14px;display:block}.stockman-pick small{display:block;color:var(--muted);font-size:12px}.stockman-pick .mono{font-weight:700;font-size:14px}
+@media(max-width:850px){.sparkcol{display:table-cell}.spark{width:58px;height:23px}.sparkcol{width:auto}}
+@media(max-width:680px){.stockman{order:2}.ticket{order:3}.positions{order:4}.orders{order:5}.rule{order:6}.market th,.market td{padding-left:6px;padding-right:6px}.market th:first-child,.market td:first-child{padding-left:11px}.market th:last-child,.market td:last-child{padding-right:11px}.market .trade{padding:4px 7px}.spark{width:53px}}
+.intro-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.league-panel{margin-bottom:14px}.league-panel .table-wrap{margin-top:9px}.league-self{background:#edf3e6}.league-dialog .field{margin-bottom:10px}.league-dialog form{display:block}.league-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+
+.top-right,.top-nav,.panel-actions{display:flex;align-items:center;gap:8px}.top-right{gap:17px}.top-nav a{padding:6px 9px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:650}.top-nav a:hover,.top-nav a[aria-current=page]{background:#345144;color:#fff}.panel-actions{justify-content:flex-end}.panel-toggle{display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--white);border-radius:7px;width:32px;height:32px;flex:none;padding:0}.panel-toggle:hover{border-color:#76917b}.panel-toggle::before,.rule>summary::after{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(225deg) translate(-1px,-1px)}.panel-toggle[aria-expanded=false]::before,.rule:not([open])>summary::after{transform:rotate(45deg) translate(-1px,-1px)}.rule>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}.rule>summary::-webkit-details-marker{display:none}.rule>summary::after{margin-right:11px}.account-panel{margin-bottom:14px}.account-panel .metrics{border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin:0}.account-panel .table-title{padding:10px 17px}.stockman .head{align-items:flex-start}.ticket .head{min-height:32px}.filter{max-width:100%}.market-card .panel-actions{max-width:61%}
+@media(max-width:680px){.top-right .mode{display:none}.top-nav a{font-size:13px;padding:5px 7px}.market-card .panel-actions{max-width:58%}.filter{min-width:0;width:125px}}
+.wrap{padding-top:15px}.intro{align-items:center;margin-bottom:10px}.intro-controls{flex-shrink:0}@media(max-width:520px){.intro{flex-wrap:wrap;gap:8px}.intro p{max-width:none}.intro-controls{justify-content:flex-start}}
+.player-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.player-label{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:650}.player-label select{width:clamp(100px,16vw,180px);max-width:100%;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:14px}.player-bar .button{font-size:13px;padding:8px 10px}.profile-feedback{color:var(--red);font-size:13px;min-height:1.3em}.profile-help{font-size:13px}.profile-dialog form{display:block}.profile-dialog .field{margin-bottom:7px}
+@media(max-width:790px){.intro{flex-wrap:wrap;gap:9px}.intro p{max-width:none}.intro-controls{justify-content:flex-start}}
+.profile-dialog .league-actions{flex-wrap:wrap}.delete-player{color:var(--red)}.delete-player:hover:enabled,.danger:focus-visible{border-color:var(--red)}.danger{background:var(--red);border-color:var(--red);color:white}.danger:hover:enabled{background:#812923}.profile-dialog .league-actions .delete-player{margin-right:auto}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark" aria-hidden="true"><span><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i></span></div>Opening Bell</div><div class="top-right"><nav class="top-nav" aria-label="Main menu"><a href="./">Tracker</a><a href="./replay.html" aria-current="page">Replay</a><a href="./glossary.html">Glossary</a></nav></div></div></header>
+<main class="wrap">
+  <div class="intro"><div><p>Start with $10,000 in virtual cash. Can you beat the S&amp;P 500 ETF?</p></div><div class="intro-controls"><div class="player-bar"><label class="player-label">Player <select id="playerSelect"><option value="default">Player 1</option></select></label><button class="button" id="addProfile" type="button">Add player</button><button class="button" id="editProfile" type="button">Edit player</button></div><button class="button" id="leagueToggle" type="button">Friends League</button><button class="button" id="restart" type="button">Restart</button></div></div>
+  <section class="session" aria-label="Replay controls"><div><span class="eyebrow" id="dateLabel">Replay date · Market closed</span><strong id="sessionDate"></strong></div><div class="session-progress"><small id="progressLabel"></small><div class="meter" aria-hidden="true"><i id="meter"></i></div></div><button class="button primary" id="advance" type="button">Next trading day</button></section>
+  <section class="card account-panel" aria-labelledby="accountHeading"><div class="head table-title"><h2 id="accountHeading">Account summary</h2><button class="panel-toggle" type="button" data-panel="accountBody" data-label="Account summary" aria-label="Collapse Account summary" aria-expanded="true" aria-controls="accountBody"></button></div><div id="accountBody" class="metrics">
+    <div class="metric"><span class="eyebrow">Portfolio value</span><strong id="equity"></strong><small id="return"></small></div>
+    <div class="metric"><span class="eyebrow">Settled cash</span><strong id="cash"></strong><small>Cash available in your account</small></div>
+    <div class="metric"><span class="eyebrow">Unsettled cash</span><strong id="unsettled"></strong><small id="settlement"></small></div>
+    <div class="metric"><span class="eyebrow">SPY benchmark</span><strong id="benchmark"></strong><small>Return since replay start</small></div>
+  </div></section>
+  <section class="card pad league-panel" id="leaguePanel" aria-labelledby="leagueHeading" hidden><div class="head"><div><h2 id="leagueHeading">Friends League</h2><p class="subtle">Standings at the close on <span id="boardDate"></span></p></div><div class="panel-actions"><button class="button" id="leagueRefresh" type="button" data-panel-tool="leagueBody">Refresh</button><button class="panel-toggle" type="button" data-panel="leagueBody" data-label="Friends League" aria-label="Collapse Friends League" aria-expanded="true" aria-controls="leagueBody"></button></div></div><div id="leagueBody">
+    <div class="table-wrap"><table><thead><tr><th class="num" scope="col">Place</th><th scope="col">Player</th><th class="num" scope="col">Portfolio</th><th class="num" scope="col">Return</th><th class="num" scope="col">Sessions played</th></tr></thead><tbody id="boardRows"></tbody></table></div><p class="feedback" id="leagueStatus" role="status"></p>
+  </div></section>
+  <div class="grid">
+    <div class="stack main-stack">
+      <section class="card pad overview" aria-labelledby="chartHeading"><div class="head"><h2 id="chartHeading">Performance</h2><div class="panel-actions"><div class="tabs" aria-label="Chart view" data-panel-tool="performanceBody"><button type="button" id="accountTab" aria-pressed="true">Portfolio</button><button type="button" id="stockTab" aria-pressed="false">AAPL</button></div><button class="panel-toggle" type="button" data-panel="performanceBody" data-label="Performance" aria-label="Collapse Performance" aria-expanded="true" aria-controls="performanceBody"></button></div></div><div id="performanceBody"><div class="legend" id="legend"></div><div class="chartbox"><canvas id="chart" role="img"></canvas><div class="hover" id="chartHover" hidden></div></div></div></section>
+      <section class="card market-card" aria-labelledby="marketHeading"><div class="head table-title"><h2 id="marketHeading">Watchlist</h2><div class="panel-actions"><input class="filter" id="filter" type="search" aria-label="Filter stocks or ETFs" placeholder="Find a symbol" data-panel-tool="watchlistBody"><button class="panel-toggle" type="button" data-panel="watchlistBody" data-label="Watchlist" aria-label="Collapse Watchlist" aria-expanded="true" aria-controls="watchlistBody"></button></div></div><div id="watchlistBody"><div class="table-wrap"><table class="market"><thead><tr><th scope="col">Symbol</th><th scope="col" class="num">Close</th><th scope="col" class="num">Day</th><th scope="col" class="num sparkcol">10-day chart</th><th scope="col" class="num">Order</th></tr></thead><tbody id="marketRows"></tbody></table></div></div></section>
+      <section class="card positions" aria-labelledby="positionsHeading"><div class="head table-title"><h2 id="positionsHeading">Holdings</h2><div class="panel-actions"><span id="positionsNote" data-panel-tool="holdingsBody"></span><button class="panel-toggle" type="button" data-panel="holdingsBody" data-label="Holdings" aria-label="Collapse Holdings" aria-expanded="true" aria-controls="holdingsBody"></button></div></div><div id="holdingsBody"><div class="table-wrap" id="holdings"></div></div></section>
+    </div>
+    <div class="stack side-stack">
+      <section class="card pad stockman" aria-labelledby="stockmanHeading"><div class="head"><div class="stockman-head"><span class="stockman-icon" aria-hidden="true">🕵️</span><div><h2 id="stockmanHeading">Mr. Stockman</h2><p class="subtle">Stocks on the move</p></div></div><button class="panel-toggle" type="button" data-panel="stockmanBody" data-label="Mr. Stockman" aria-label="Collapse Mr. Stockman" aria-expanded="true" aria-controls="stockmanBody"></button></div><div id="stockmanBody"><p class="stockman-copy" id="stockmanCopy"></p><ul id="stockmanPicks"></ul></div></section>
+      <section class="card pad ticket" id="ticket" aria-labelledby="ticketTitle"><div class="head"><h2 id="ticketTitle" tabindex="-1">Order ticket</h2><button class="panel-toggle" type="button" data-panel="ticketBody" data-label="Order ticket" aria-label="Collapse Order ticket" aria-expanded="true" aria-controls="ticketBody"></button></div><div id="ticketBody">
+        <div class="ticket-top"><div><strong id="tradeSymbol"></strong><small class="subtle" id="tradeCompany"></small></div><div class="num"><strong id="quote"></strong><small class="subtle">Last close</small></div></div>
+        <form id="tradeForm">
+          <div class="tabs side" aria-label="Order action"><button id="buy" type="button" aria-pressed="true">Buy</button><button id="sell" type="button" aria-pressed="false">Sell</button></div>
+          <div class="fields"><label class="field">Order type<select id="orderType"><option value="market">Market</option><option value="limit">Limit</option></select></label><label class="field">Shares<input id="quantity" type="number" min="1" max="1000000" step="1" inputmode="numeric" value="1" required></label></div>
+          <label class="field limit" id="limitField" hidden>Limit price in USD<input id="limitPrice" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" disabled></label>
+          <div class="order-meta"><span id="estimateLabel">Est. cost</span><strong id="estimate"></strong></div>
+          <button class="order-submit" type="submit" id="queue">Queue buy</button>
+          <p class="feedback" id="ticketFeedback" role="status"></p>
+        </form>
+      </div></section>
+      <section class="card orders" aria-labelledby="ordersHeading"><div class="head table-title"><h2 id="ordersHeading">Orders &amp; activity</h2><div class="panel-actions"><span id="orderCount" data-panel-tool="ordersBody"></span><button class="panel-toggle" type="button" data-panel="ordersBody" data-label="Orders and activity" aria-label="Collapse Orders and activity" aria-expanded="true" aria-controls="ordersBody"></button></div></div><div id="ordersBody"><div id="orders"></div></div></section>
+      <details class="card rule"><summary>How trading works</summary><div class="rules">
+        <ul><li>Each turn replays one historical U.S. trading session. Weekends and market holidays are skipped.</li><li>Market orders fill at the next session’s open. Day limits can fill at a better opening price or at the limit if the session reaches it. The daily range gives an estimated fill.</li><li>The game requires settled cash for buys and owned shares for sells. Cash from a sale settles on the next trading day (T+1). Orders can lapse or be rejected.</li><li>Whole shares only. This replay simplifies fills and omits dividends, fees, taxes, margin and short selling. SPY tracks price return in the replay.</li></ul>
+        <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/settling-securities-transactions-t1" target="_blank" rel="noopener noreferrer">SEC settlement guide</a>
+      </div></details>
+    </div>
+  </div>
+  <p class="foot" id="foot">October–December 2025 historical prices from <a href="https://chartexchange.com/symbol/nasdaq-aapl/historical/" target="_blank" rel="noopener noreferrer">ChartExchange</a>. Progress is saved in this browser.</p>
+  <div class="live" id="announcer" aria-live="polite"></div>
+</main>
+<dialog id="resetDialog"><h2>Restart market replay?</h2><p>This clears the selected player’s solo trades and returns their account to $10,000 in virtual cash.</p><form method="dialog"><button class="button" value="cancel" autofocus>Keep playing</button><button class="button primary" value="reset">Restart replay</button></form></dialog>
+<dialog id="profileDialog" class="profile-dialog" aria-labelledby="profileTitle"><h2 id="profileTitle">Add a player</h2><p class="profile-help" id="profileHelp">Each player has a separate solo game and Friends League account on this browser.</p><form id="profileForm"><label class="field">Player name<input id="profileName" maxlength="24" autocomplete="nickname" required></label><p class="profile-feedback" id="profileFeedback" role="status"></p><div class="league-actions"><button class="button delete-player" id="deleteProfile" type="button" hidden>Delete player</button><button class="button" id="profileCancel" type="button">Cancel</button><button class="button primary" id="profileSubmit" type="submit">Add player</button></div></form></dialog>
+<dialog id="deleteProfileDialog" class="profile-dialog" aria-labelledby="deleteProfileTitle" aria-describedby="deleteProfileCopy"><h2 id="deleteProfileTitle">Delete player?</h2><p id="deleteProfileCopy"></p><p class="profile-feedback" id="deleteProfileFeedback" role="status"></p><form id="deleteProfileForm"><div class="league-actions"><button class="button" id="deleteProfileCancel" type="button" autofocus>Cancel</button><button class="button danger" type="submit">Delete player</button></div></form></dialog>
+<dialog id="leagueDialog" class="league-dialog"><h2>Join the Friends League</h2><p>Everyone starts with $10,000 and plays the same 40 trading sessions. Standings compare portfolios at the same market close.</p><form id="leagueJoin"><label class="field">Display name<input id="leagueName" autocomplete="nickname" minlength="2" maxlength="24" required></label><label class="field">Invite code<input id="leagueCode" type="password" autocomplete="off" maxlength="100" required></label><p class="feedback" id="leagueJoinFeedback" role="status"></p><div class="league-actions"><button type="button" class="button" id="leagueClose">Cancel</button><button type="submit" class="button primary" id="leagueJoinButton">Join league</button></div></form></dialog>
+<script>
+const {times, data} = {"times":["2025-11-03","2025-11-04","2025-11-05","2025-11-06","2025-11-07","2025-11-10","2025-11-11","2025-11-12","2025-11-13","2025-11-14","2025-11-17","2025-11-18","2025-11-19","2025-11-20","2025-11-21","2025-11-24","2025-11-25","2025-11-26","2025-11-28","2025-12-01","2025-12-02","2025-12-03","2025-12-04","2025-12-05","2025-12-08","2025-12-09","2025-12-10","2025-12-11","2025-12-12","2025-12-15","2025-12-16","2025-12-17","2025-12-18","2025-12-19","2025-12-22","2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2025-12-31"],"data":{"AAPL":[[27042,27085,26625,26905],[26832,27149,26762,27004],[26861,27170,26693,27014],[26789,27340,26789,26977],[26980,27229,26677,26847],[26896,27373,26745,26943],[26981,27591,26980,27525],[27500,27573,27170,27347],[27411,27670,27209,27295],[27105,27596,26960,27241],[26881,27049,26573,26746],[26999,27071,26532,26744],[26552,27221,26550,26856],[27083,27543,26592,26625],[26595,27333,26567,27149],[27090,27700,27090,27592],[27527,28038,27525,27697],[27696,27953,27663,27755],[27726,27900,27599,27885],[27801,28342,27614,28310],[28300,28740,28263,28619],[28620,28862,28330,28415],[28410,28473,27859,28070],[28054,28114,27805,27878],[27813,27967,27615,27789],[27816,28003,27692,27718],[27775,27975,27644,27878],[27910,27959,27381,27803],[27790,27922,27682,27828],[28015,28015,27284,27411],[27282,27550,27179,27461],[27501,27616,27164,27184],[27361,27363,26695,27219],[27214,27460,26990,27367],[27286,27388,27050,27097],[27084,27250,26956,27236],[27234,27543,27219,27381],[27416,27537,27286,27340],[27269,27436,27235,27376],[27281,27408,27228,27308],[27306,27368,27175,27186]],"MSFT":[[51980,52496,51459,51703],[51176,51555,50784,51433],[51330,51483,50657,50716],[50566,50570,49581,49710],[49694,49938,49325,49682],[50004,50685,49880,50600],[50480,50960,50235,50868],[50936,51167,49912,51114],[51031,51350,50129,50329],[49823,51160,49744,51018],[50845,51212,50491,50749],[49537,50298,48678,49379],[49010,49519,48283,48712],[49271,49357,47550,47843],[47850,47892,46827,47212],[47500,47690,46802,47400],[47407,47915,46489,47699],[48631,48831,48120,48550],[48760,49263,48665,49201],[48844,48986,48465,48674],[48671,49350,48632,49000],[47632,48424,47520,47773],[47976,48132,47649,48084],[48251,48340,47888,48316],[48488,49230,48438,49102],[48910,49212,48850,49202],[48403,48425,47508,47856],[47663,48603,47586,48347],[47982,48245,47634,47853],[48010,48072,47252,47482],[47190,47789,47088,47639],[47690,48000,47500,47612],[47819,48960,47789,48398],[48736,48785,48249,48592],[48612,48873,48269,48492],[48498,48783,48474,48685],[48568,48916,48483,48802],[48670,48812,48596,48771],[48486,48835,48418,48710],[48593,48968,48550,48748],[48784,48814,48330,48362]],"NVDA":[[20808,21134,20556,20688],[20300,20397,19793,19869],[19877,20292,19465,19521],[19642,19762,18638,18808],[18490,18832,17891,18815],[19511,19994,19379,19905],[19516,19542,19130,19316],[19572,19589,19113,19380],[19105,19144,18385,18686],[18286,19101,18058,19017],[18597,18900,18432,18660],[18338,18480,17965,18136],[18479,18785,18283,18652],[19595,19600,17985,18064],[18124,18456,17293,17888],[17949,18350,17648,18255],[17491,17816,16955,17782],[18163,18291,17824,18026],[17901,17929,17650,17700],[17476,18030,17368,17992],[18176,18566,18000,18146],[18108,18245,17911,17959],[18162,18451,17996,18338],[18389,18466,18091,18241],[18264,18800,18240,18555],[18556,18572,18332,18497],[18497,18548,18203,18378],[18028,18132,17662,18093],[18111,18282,17462,17502],[17794,17841,17503,17629],[17626,17849,17490,17772],[17610,17613,17031,17094],[17453,17615,17182,17414],[17666,18145,17634,18099],[18392,18416,18235,18369],[18297,18933,18290,18921],[18794,18891,18659,18861],[18992,19269,18800,19053],[18771,18875,18591,18822],[18824,18899,18693,18754],[18957,19056,18649,18650]],"AMZN":[[25536,25860,25290,25400],[25038,25701,24866,24932],[24903,25100,24616,25020],[24916,25038,24217,24304],[24290,24490,23849,24441],[24834,25175,24559,24840],[24841,24975,24723,24910],[25024,25037,24375,24420],[24305,24375,23650,23758],[23506,23873,23289,23469],[23325,23460,22919,23287],[22810,23020,22242,22255],[22374,22374,21852,22269],[22705,22741,21674,21714],[21634,22221,21518,22069],[22256,22733,22227,22628],[22638,23052,22380,22967],[23074,23175,22877,22916],[23124,23328,23022,23322],[23322,23580,23225,23388],[23500,23897,23355,23442],[23335,23338,23061,23238],[23277,23350,22680,22911],[23032,23124,22855,22953],[22959,23083,22627,22689],[22684,22857,22511,22792],[22881,23242,22846,23178],[23071,23211,22869,23028],[22987,23008,22512,22619],[22793,22793,22150,22254],[22303,22366,22113,22256],[22466,22519,22099,22127],[22571,22922,22441,22676],[22676,22913,22558,22735],[22861,22948,22671,22843],[22906,23244,22873,23214],[23213,23295,23133,23238],[23203,23299,23118,23252],[23194,23260,23077,23207],[23121,23277,23020,23253],[23291,23299,23012,23082]],"GOOGL":[[28218,28553,27980,28372],[27675,28127,27626,27754],[27887,28642,27734,28431],[28533,28835,28114,28475],[28320,28378,27519,27883],[28442,29080,28286,29010],[28775,29192,28732,29131],[29168,29200,28369,28671],[28234,28284,27724,27857],[27140,27856,27070,27641],[28577,29395,28357,28502],[28792,28880,27820,28428],[28716,30381,28663,29281],[30454,30642,28867,28945],[29642,30392,29385,29966],[31113,31948,30960,31858],[32621,32883,31765,32344],[32068,32450,31679,31995],[32337,32685,31679,32018],[31770,31985,31389,31489],[31674,31838,31391,31581],[31589,32158,31410,31963],[32223,32236,31470,31762],[31949,32316,31917,32127],[32005,32044,31122,31372],[31237,31799,31189,31708],[31583,32131,31468,32021],[32008,32112,30860,31243],[31370,31487,30556,30929],[31131,31142,30488,30822],[30494,31077,30259,30657],[30801,30809,29612,29672],[30172,30396,29923,30246],[30173,30725,30097,30716],[30988,31013,30530,30978],[30963,31494,30932,31435],[31477,31508,31192,31409],[31448,31508,31227,31351],[31137,31402,31062,31356],[31250,31695,31246,31385],[31285,31458,31144,31300]],"JPM":[[31100,31232,30621,30935],[30671,31222,30510,30925],[30961,31310,30563,31168],[31099,31484,31026,31342],[31189,31443,30764,31421],[31500,31956,31421,31689],[31750,31905,31528,31562],[31626,32225,31621,32041],[31923,32063,30910,30948],[30751,30764,30123,30361],[30400,30559,29767,30037],[29950,30294,29702,29941],[29974,30445,29926,30327],[30634,30992,29816,29838],[30129,30168,29281,29802],[29824,29982,29451,29800],[30005,30450,29556,30300],[30500,30852,30320,30764],[30910,31372,30824,31308],[31295,31404,30854,30892],[30874,31048,30709,30788],[30720,31236,30680,31213],[31326,31849,31300,31610],[31564,31848,31468,31504],[31506,31647,31335,31521],[31495,31880,30002,30051],[30050,31119,29846,31011],[30924,31800,30924,31738],[31968,32027,31660,31852],[31959,32288,31839,32002],[31909,31952,31440,31555],[31843,31937,31466,31498],[31600,31770,31222,31300],[31379,31856,31319,31721],[31751,32323,31751,32309],[32361,32778,32309,32593],[32624,32999,32550,32917],[32911,33086,32654,32791],[32700,32777,32353,32375],[32481,32494,32249,32342],[32434,32488,32204,32222]],"XOM":[[11450,11499,11364,11376],[11338,11435,11251,11414],[11409,11518,11367,11368],[11364,11494,11364,11450],[11521,11750,11490,11722],[11744,11845,11545,11822],[11883,12081,11883,11978],[11910,11928,11779,11812],[11863,11976,11828,11879],[11845,11948,11666,11929],[11897,11950,11711,11768],[11726,11948,11648,11903],[11685,11818,11593,11735],[11798,11900,11674,11702],[11699,11738,11565,11708],[11720,11720,11474,11597],[11518,11590,11419,11451],[11441,11574,11431,11477],[11495,11874,11482,11592],[11610,11741,11610,11663],[11644,11660,11469,11538],[11594,11798,11588,11780],[11750,11834,11666,11714],[11675,11878,11641,11654],[11583,11700,11504,11598],[11690,12047,11689,11825],[11872,11986,11837,11954],[11911,12036,11906,11954],[11944,11992,11831,11882],[11901,11903,11685,11776],[11677,11684,11461,11468],[11521,11762,11517,11741],[11699,11699,11563,11654],[11675,11757,11595,11669],[11733,11846,11733,11815],[11847,12003,11832,11942],[11933,12005,11912,11922],[11889,11955,11853,11911],[12015,12130,11940,12053],[12110,12180,12063,12099],[12118,12126,11986,12034]],"SPY":[[68567,68580,67994,68334],[67611,67996,67458,67524],[67498,68086,67417,67758],[67647,67738,66872,67031],[66791,67108,66121,67097],[67724,68218,67503,68144],[67995,68357,67873,68300],[68479,68496,68095,68338],[68050,68086,67052,67204],[66538,67566,66326,67193],[66970,67371,66217,66567],[66210,66512,65586,66008],[66078,66734,65875,66263],[67291,67556,65189,65253],[65505,66455,65085,65903],[66269,67006,66159,66873],[66863,67621,66448,67502],[67763,68170,67672,67968],[68086,68366,68050,68339],[67881,68299,67874,68027],[68192,68382,67933,68153],[68057,68491,67969,68389],[68530,68537,68134,68439],[68547,68839,68458,68569],[68659,68664,68157,68363],[68315,68538,68259,68304],[68256,68897,68131,68757],[68514,68925,68216,68917],[68817,68888,67917,68176],[68574,68576,67925,68073],[67923,68108,67498,67887],[67989,68043,67120,67140],[67760,68074,67490,67647],[67659,68109,67647,68059],[68394,68536,68059,68483],[68392,68820,68387,68796],[68795,69083,68780,69038],[69064,69166,68927,69031],[68754,68920,68607,68785],[68745,68855,68658,68701],[68714,68736,68171,68192]]}};
+const {warmDates, warmPrices} = {"warmDates":["2025-10-21","2025-10-22","2025-10-23","2025-10-24","2025-10-27","2025-10-28","2025-10-29","2025-10-30","2025-10-31"],"warmPrices":{"AAPL":[26277,25845,25958,26282,26881,26900,26970,27140,27037],"MSFT":[51766,52054,52056,52361,53152,54207,54155,52576,51781],"NVDA":[18116,18028,18216,18626,19149,20103,20704,20289,20249],"AMZN":[22203,21795,22109,22421,22697,22925,23030,22286,24422],"GOOGL":[25046,25169,25308,25992,26927,26747,27457,28148,28119],"JPM":[29709,29411,29454,30044,30415,30536,30551,30944,31112],"XOM":[11271,11471,11598,11539,11594,11503,11645,11469,11436],"SPY":[67129,66780,67176,67725,68524,68706,68739,67983,68206]}};
+const stocks = {
+  AAPL:'Apple', MSFT:'Microsoft', NVDA:'Nvidia', AMZN:'Amazon',
+  GOOGL:'Alphabet', JPM:'JPMorgan Chase', XOM:'Exxon Mobil', SPY:'SPDR S&P 500 ETF'
+};
+const START = 1000000;
+const LAST = times.length - 1;
+const STORAGE = 'opening-bell-replay-v1';
+const PLAYER_KEY = 'opening-bell-friends-key-v1';
+const PROFILE_LIST = 'opening-bell-profiles-v1';
+const ACTIVE_PROFILE = 'opening-bell-active-profile-v1';
+const DEFAULT_PROFILE = {id:'default',name:'Player 1'};
+const finalSettlement = '2026-01-02';
+const $ = id => document.getElementById(id);
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const longDate = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
+const shortDate = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
+const dollars = cents => usd.format(cents / 100);
+const pct = rate => (rate > 0 ? '+' : '') + (Math.abs(rate) < .00005 ? '0.00' : (rate * 100).toFixed(2)) + '%';
+const formatDate = (iso, formatter = shortDate) => formatter.format(new Date(iso + 'T12:00:00Z'));
+const dateAt = day => times[day] || finalSettlement;
+const colorClass = rate => rate > 0 ? 'gain' : rate < 0 ? 'loss' : '';
+const close = (ticker, day) => data[ticker][day][3];
+const closeAt = (ticker, day) => day >= 0 ? close(ticker,day) : warmPrices[ticker].at(day);
+const getDayReturn = (ticker, day) => closeAt(ticker,day) / closeAt(ticker,day - 1) - 1;
+const newAccount = () => ({day:0,cash:START,pending:0,positions:{},orders:[],activity:[],values:[START],nextId:1});
+function readProfiles() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROFILE_LIST));
+    const items = Array.isArray(saved) ? saved : saved?.profiles;
+    if (Array.isArray(items)) {
+      const profiles = items.filter(profile =>
+        profile && typeof profile.id === 'string' &&
+        (profile.id === DEFAULT_PROFILE.id || /^[a-f0-9-]{36}$/.test(profile.id)) &&
+        typeof profile.name === 'string' && profile.name.length > 0 && profile.name.length <= 24
+      );
+      if (!Array.isArray(saved) && profiles.length) return profiles;
+      return [profiles.find(profile => profile.id === DEFAULT_PROFILE.id) || DEFAULT_PROFILE,
+        ...profiles.filter(profile => profile.id !== DEFAULT_PROFILE.id)];
+    }
+  } catch {}
+  return [DEFAULT_PROFILE];
+}
+function initialProfile() {
+  try {
+    const remembered = localStorage.getItem(ACTIVE_PROFILE);
+    const profiles = readProfiles();
+    return profiles.find(profile => profile.id === remembered) || profiles[0];
+  } catch { return DEFAULT_PROFILE; }
+}
+let activeProfile = initialProfile();
+function profileKey(base, profile = activeProfile) {
+  return profile.id === DEFAULT_PROFILE.id ? base : base + ':' + profile.id;
+}
+function saveProfiles(profiles) {
+  localStorage.setItem(PROFILE_LIST,JSON.stringify({profiles}));
+}
+function readPlayerKey() {
+  try { return localStorage.getItem(profileKey(PLAYER_KEY)) || ''; } catch { return ''; }
+}
+function readAccount() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(profileKey(STORAGE)));
+    if (saved && Number.isInteger(saved.day) && saved.day >= 0 && saved.day <= LAST &&
+      Number.isSafeInteger(saved.cash) && Number.isSafeInteger(saved.pending) &&
+      saved.positions && Array.isArray(saved.values) && saved.values.length === saved.day + 1 &&
+      Array.isArray(saved.orders) && Array.isArray(saved.activity)) return saved;
+  } catch {}
+  return newAccount();
+}
+function storeAccount() {
+  try { localStorage.setItem(profileKey(STORAGE), JSON.stringify(state)); }
+  catch { $('foot').lastChild.textContent = '. Browser storage is unavailable for this session.'; }
+}
+function sharesHeld(account, ticker) { return account.positions[ticker]?.shares || 0; }
+function valuation(account) {
+  return account.cash + account.pending + Object.entries(account.positions)
+    .reduce((total,[ticker,position]) => total + position.shares * close(ticker, account.day), 0);
+}
+function orderPrice(order, bar) {
+  const [open, high, low] = bar;
+  if (order.type === 'market') return open;
+  if (order.side === 'buy' && low <= order.limit) return Math.min(open, order.limit);
+  if (order.side === 'sell' && high >= order.limit) return Math.max(open, order.limit);
+  return null;
+}
+function runSession(account) {
+  if (account.day >= LAST) return {filled:0, unfilled:0};
+  account.day++;
+  account.cash += account.pending;
+  account.pending = 0;
+  let filled = 0, unfilled = 0;
+  // Opening fills take priority over limits triggered by the session range.
+  const orders = account.orders.map(order => {
+    const bar = data[order.ticker][account.day];
+    const price = orderPrice(order,bar);
+    return {order, price, priority:price === bar[0] ? 0 : 1};
+  }).sort((a,b) => a.priority - b.priority || a.order.id - b.order.id);
+  for (const {order, price} of orders) {
+    const amount = price * order.shares;
+    const position = account.positions[order.ticker];
+    let status = 'Filled', note = '';
+    if (price === null) {
+      status = 'Expired';
+      note = 'Limit price was not reached';
+    } else if (order.side === 'buy' && amount > account.cash) {
+      status = 'Rejected';
+      note = 'Insufficient settled cash at the fill price';
+    } else if (order.side === 'sell' && order.shares > sharesHeld(account,order.ticker)) {
+      status = 'Rejected';
+      note = 'Insufficient shares at execution';
+    } else if (order.side === 'buy') {
+      account.cash -= amount;
+      account.positions[order.ticker] = {
+        shares:(position?.shares || 0) + order.shares, basis:(position?.basis || 0) + amount
+      };
+    } else {
+      const remaining = position.shares - order.shares;
+      const basisSold = Math.round(position.basis * order.shares / position.shares);
+      account.pending += amount;
+      if (remaining) account.positions[order.ticker] = {shares:remaining,basis:position.basis - basisSold};
+      else delete account.positions[order.ticker];
+      note = 'Settles ' + formatDate(dateAt(account.day + 1));
+    }
+    if (status === 'Filled') filled++;
+    else unfilled++;
+    account.activity.unshift({...order,day:account.day,status,price,note});
+  }
+  account.orders = [];
+  account.values.push(valuation(account));
+  return {filled,unfilled};
+}
+let state = readAccount();
+let ticker = 'AAPL';
+let side = 'buy';
+let chartMode = 'account';
+let chartView;
+let message = '';
+let error = false;
+let storageListener = event => {
+  if (event.key === PROFILE_LIST) syncProfiles();
+  if (event.key === profileKey(STORAGE) && !league) { state = readAccount(); message = ''; error = false; render(); }
+};
+window.addEventListener('storage', storageListener);
+function syncBeforeChange() {
+  // Use the latest browser save before an order or session action.
+  try {
+    if (localStorage.getItem(profileKey(STORAGE))) state = readAccount();
+  } catch {}
+}
+function renderSummary() {
+  const day = state.day;
+  const total = valuation(state);
+  const gain = total / START - 1;
+  const spy = close('SPY',day) / close('SPY',0) - 1;
+  $('sessionDate').textContent = formatDate(dateAt(day),longDate);
+  $('progressLabel').textContent = day === LAST ? 'Replay complete · ' + (gain > spy ? 'You beat SPY' : gain < spy ? 'SPY finished ahead' : 'You tied SPY') : day + ' of ' + LAST + ' sessions played';
+  $('meter').style.width = day / LAST * 100 + '%';
+  $('advance').disabled = day === LAST;
+  $('advance').textContent = day === LAST ? 'Replay complete' : 'Next trading day';
+  $('dateLabel').textContent = day ? 'Replay date · Market closed' : 'Starting close · Market closed';
+  $('equity').textContent = dollars(total);
+  $('return').textContent = pct(gain) + ' since start';
+  $('return').className = colorClass(gain);
+  $('cash').textContent = dollars(state.cash);
+  $('unsettled').textContent = dollars(state.pending);
+  $('settlement').textContent = state.pending ? 'Settles ' + formatDate(dateAt(day + 1)) : 'Sales settle in one trading day';
+  $('benchmark').textContent = pct(spy);
+  $('benchmark').className = colorClass(spy);
+}
+function momentumPicks(day) {
+  return Object.keys(stocks).filter(symbol => symbol !== 'SPY').map(symbol => ({
+    symbol, gain:closeAt(symbol,day) / closeAt(symbol,day - 5) - 1
+  })).filter(pick => pick.gain > 0).sort((a,b) => b.gain - a.gain).slice(0,3);
+}
+function renderStockman() {
+  const picks = momentumPicks(state.day);
+  $('stockmanCopy').textContent = picks.length
+    ? 'These stocks have the strongest gains over the last five sessions of the replay.'
+    : 'None of the stocks on this watchlist gained over the last five sessions.';
+  $('stockmanPicks').innerHTML = picks.map(({symbol,gain}) => '<li><button type="button" class="stockman-pick" data-pick="' + symbol +
+    '" aria-label="Chart for ' + symbol + ', five-session return ' + pct(gain) + '"><span><strong>' + symbol +
+    '</strong><small>' + stocks[symbol] + '</small></span><span class="mono gain">' + pct(gain) + ' / 5d</span></button></li>').join('');
+}
+function renderMarket() {
+  const query = $('filter').value.trim().toLowerCase();
+  const rows = Object.entries(stocks).filter(([symbol,name]) => (symbol + ' ' + name).toLowerCase().includes(query));
+  $('marketRows').innerHTML = rows.map(([symbol,name]) => {
+    const change = getDayReturn(symbol,state.day);
+    return '<tr class="' + (ticker === symbol ? 'selected' : '') + '"><td><button type="button" class="ticker" data-chart="' + symbol +
+      '" aria-label="Chart for ' + symbol + '"><span class="symbol">' + symbol + '</span><span class="company">' + name +
+      '</span></button></td><td class="num">' + dollars(close(symbol,state.day)) + '</td><td class="num ' +
+      colorClass(change) + '">' + pct(change) +
+      '</td><td class="num sparkcol"><button type="button" class="spark-thumb" data-chart="' + symbol +
+      '" aria-label="Open ' + symbol + ' chart, ten-close change ' + pct(closeAt(symbol,state.day) / closeAt(symbol,state.day - 9) - 1) +
+      '"><canvas class="spark" data-spark="' + symbol + '" aria-hidden="true"></canvas></button></td>' +
+      '<td class="num"><button type="button" class="trade" aria-label="' + (state.day === LAST ? 'View ' : 'Trade ') + symbol + '" data-trade="' + symbol + '">' +
+      (state.day === LAST ? 'View' : 'Trade') + '</button></td></tr>';
+  }).join('') || '<tr><td colspan="5"><p class="empty">No matching symbols.</p></td></tr>';
+  document.querySelectorAll('[data-spark]').forEach(canvas => drawSpark(canvas,canvas.dataset.spark));
+}
+function renderHoldings() {
+  const positions = Object.entries(state.positions);
+  $('positionsNote').textContent = positions.length + (positions.length === 1 ? ' position' : ' positions');
+  $('holdings').innerHTML = positions.length ? '<table><thead><tr><th scope="col">Symbol</th><th scope="col" class="num">Shares</th><th scope="col" class="num">Avg. cost</th><th scope="col" class="num">Value</th><th scope="col" class="num">Unrealized P/L</th></tr></thead><tbody>' +
+    positions.map(([symbol,p]) => {
+      const value = p.shares * close(symbol,state.day);
+      return '<tr><td class="symbol">' + symbol + '</td><td class="num">' + p.shares + '</td><td class="num">' +
+        dollars(p.basis/p.shares) + '</td><td class="num">' + dollars(value) + '</td><td class="num ' +
+        colorClass(value - p.basis) + '">' + (value > p.basis ? '+' : '') + dollars(value - p.basis) + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="empty">Your filled buys appear here.</p>';
+}
+function renderOrders() {
+  $('orderCount').textContent = state.orders.length + ' queued';
+  const entries = [...state.orders, ...state.activity];
+  const row = order => {
+    const title = (order.side === 'buy' ? 'Buy ' : 'Sell ') + order.shares + ' ' + order.ticker;
+    const type = order.type === 'market' ? 'Market' : 'Limit ' + dollars(order.limit);
+    if (!order.status) return '<li><div class="text"><strong>' + title + '</strong><small>' + type +
+      ' · ' + formatDate(dateAt(state.day + 1)) + '</small></div><button type="button" class="cancel" data-cancel="' + order.id + '" aria-label="Cancel order to ' + title.toLowerCase() + '">Cancel</button></li>';
+    const amount = order.status === 'Filled' ? ' at ' + dollars(order.price) : '';
+    return '<li><div class="text"><strong>' + title + amount + '</strong><small>' + formatDate(dateAt(order.day)) +
+      ' · ' + type + (order.note ? ' · ' + order.note : '') + '</small></div><span class="tag ' +
+      (order.status === 'Filled' ? '' : 'neutral') + '">' + order.status + '</span></li>';
+  };
+  if (!entries.length) {
+    $('orders').innerHTML = '<p class="empty">Queue an order, then advance to the next trading day to see the result.</p>';
+    return;
+  }
+  const expanded = $('olderOrders')?.open;
+  const visible = Math.max(state.orders.length, 4);
+  $('orders').innerHTML = '<ul class="activity">' + entries.slice(0,visible).map(row).join('') + '</ul>' +
+    (entries.length > visible ? '<details class="rule" id="olderOrders"><summary>Older orders (' + (entries.length - visible) +
+    ')</summary><ul class="activity">' + entries.slice(visible).map(row).join('') + '</ul></details>' : '');
+  if (expanded && $('olderOrders')) $('olderOrders').open = true;
+}
+function availableCash() {
+  return state.cash + state.pending - state.orders.reduce((sum,o) => sum + (o.side === 'buy' ? o.shares * o.reference : 0),0);
+}
+function availableShares() {
+  return sharesHeld(state,ticker) - state.orders.reduce((sum,o) => sum + (o.side === 'sell' && o.ticker === ticker ? o.shares : 0),0);
+}
+function renderTicket() {
+  const isLimit = $('orderType').value === 'limit';
+  const done = state.day === LAST;
+  $('tradeSymbol').textContent = ticker;
+  $('tradeCompany').textContent = stocks[ticker];
+  $('quote').textContent = dollars(close(ticker,state.day));
+  $('buy').setAttribute('aria-pressed',side === 'buy');
+  $('sell').setAttribute('aria-pressed',side === 'sell');
+  $('limitField').hidden = !isLimit;
+  $('limitPrice').disabled = !isLimit || done;
+  $('limitPrice').required = isLimit && !done;
+  for (const name of ['orderType','quantity','queue','buy','sell']) $(name).disabled = done;
+  $('queue').textContent = 'Queue ' + side;
+  $('estimateLabel').textContent = isLimit ? (side === 'buy' ? 'Maximum cost' : 'Minimum proceeds') : (side === 'buy' ? 'Est. cost' : 'Est. proceeds');
+  const quantity = $('quantity').valueAsNumber;
+  const unitPrice = isLimit ? Math.round($('limitPrice').valueAsNumber * 100) : close(ticker,state.day);
+  $('estimate').textContent = quantity > 0 && unitPrice > 0 ? dollars(quantity * unitPrice) : '—';
+  $('ticketFeedback').classList.toggle('error',error);
+  $('ticketFeedback').textContent = message || (done ? 'The replay has ended.' : side === 'sell' ? availableShares() + ' shares available to sell.' :
+    dollars(Math.max(0,availableCash())) + ' available next session after settlement and queued buys.');
+}
+function canvasContext(canvas) {
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return null;
+  const scale = Math.min(2,window.devicePixelRatio || 1);
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale,scale);
+  return {ctx,width,height};
+}
+function drawLine(ctx,points,color,width) {
+  if (!points.length) return;
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.stroke();
+  if (points.length === 1) {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(points[0][0],points[0][1],2.5,0,Math.PI*2); ctx.fill();
+  }
+}
+function drawSpark(canvas,symbol) {
+  const g = canvasContext(canvas);
+  if (!g) return;
+  const values = Array.from({length:10},(_,index) => closeAt(symbol,state.day - 9 + index));
+  const min = Math.min(...values), max = Math.max(...values);
+  const points = values.map((v,i) => [3 + i * (g.width-6)/Math.max(1,values.length-1),max === min ? g.height/2 : 3 + (max-v)*(g.height-6)/(max-min)]);
+  drawLine(g.ctx,points,values.at(-1) >= values[0] ? '#397855' : '#a73833',1.5);
+}
+function renderChart() {
+  $('accountTab').setAttribute('aria-pressed',chartMode === 'account');
+  $('stockTab').setAttribute('aria-pressed',chartMode === 'stock');
+  $('stockTab').textContent = ticker;
+  $('chartHover').hidden = true;
+  const account = chartMode === 'account';
+  const firstDay = account ? 0 : -warmDates.length;
+  const shownDays = [...(account ? [] : warmDates), ...times.slice(0,state.day+1)];
+  const actual = account ? state.values.map(value => value / START - 1) : shownDays.map((_,index) => closeAt(ticker,firstDay+index));
+  const comp = account ? data.SPY.slice(0,state.day+1).map(bar => bar[3] / close('SPY',0) - 1) : [];
+  const label = account ? pct : dollars;
+  const canvas = $('chart');
+  canvas.setAttribute('aria-label',account ? 'Portfolio return ' + label(actual.at(-1)) + ', compared with SPY return ' + label(comp.at(-1)) :
+    ticker + ' closing price ' + label(actual.at(-1)) + ' on ' + formatDate(dateAt(state.day)));
+  $('legend').innerHTML = account ? '<span><i></i>Your return</span><span><i class="benchmark"></i>SPY price return</span>' :
+    '<span><i></i>' + ticker + ' closing price</span><span class="mono ' + colorClass(getDayReturn(ticker,state.day)) + '">' +
+      (pct(getDayReturn(ticker,state.day)) + ' today') + '</span>';
+  const g = canvasContext(canvas);
+  if (!g) return;
+  const {ctx,width,height}=g;
+  const values = actual.concat(comp);
+  const min = Math.min(...values), max = Math.max(...values);
+  const wiggle = account ? Math.max(.01,(max-min)*.14) : Math.max(100,(max-min)*.14);
+  const floor = min-wiggle, ceiling=max+wiggle;
+  ctx.font = '11px ui-monospace, monospace';
+  const startX = Math.ceil(Math.max(ctx.measureText(label(floor)).width,ctx.measureText(label(ceiling)).width)) + 9;
+  const endX = width-15, top=10, bottom=height-24;
+  const lastIndex = actual.length - 1;
+  const dx = (endX-startX) / Math.max(lastIndex,1);
+  const getY = value => top + (ceiling-value)*(bottom-top)/(ceiling-floor);
+  for (let step=0; step<5; step++) {
+    const value = floor + step*(ceiling-floor)/4;
+    const y = getY(value);
+    ctx.fillStyle='#58655d'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(label(value),0,y);
+    ctx.strokeStyle='#e4e8db'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(startX,y); ctx.lineTo(endX,y); ctx.stroke();
+  }
+  ctx.textBaseline='bottom'; ctx.fillStyle='#58655d';
+  const dates = lastIndex >= 10 ? [0,Math.round(lastIndex/2),lastIndex] : lastIndex ? [0,lastIndex] : [0];
+  dates.forEach((day,i) => {
+    ctx.textAlign = i === 0 ? 'left' : day === lastIndex ? 'right' : 'center';
+    ctx.fillText(formatDate(shownDays[day]),startX+dx*day,height-1);
+  });
+  const points = series => series.map((v,i) => [startX+dx*i,getY(v)]);
+  if (comp.length) drawLine(ctx,points(comp),'#987020',1.9);
+  drawLine(ctx,points(actual),'#21623d',2.4);
+  chartView = {startX,dx,actual,comp,label,account,shownDays};
+}
+function render() { if (pendingProfileSync && !leagueBusy) { syncProfiles(); if (leagueBusy) return; } renderSummary(); renderMarket(); renderStockman(); renderHoldings(); renderOrders(); renderTicket(); renderChart(); renderLeague(); }
+function setPanel(key, expanded, persist = true) {
+  const panel = $(key);
+  const button = document.querySelector('[data-panel="' + key + '"]');
+  if (!panel || !button) return;
+  panel.hidden = !expanded;
+  button.setAttribute('aria-expanded',String(expanded));
+  button.setAttribute('aria-label',(expanded ? 'Collapse ' : 'Expand ') + button.dataset.label);
+  document.querySelectorAll('[data-panel-tool="' + key + '"]').forEach(tool => tool.hidden = !expanded);
+  if (expanded && key === 'performanceBody') renderChart();
+  if (expanded && key === 'watchlistBody') {
+    document.querySelectorAll('[data-spark]').forEach(canvas => drawSpark(canvas,canvas.dataset.spark));
+  }
+  if (persist) {
+    if (expanded) closedPanels.delete(key);
+    else closedPanels.add(key);
+    try { localStorage.setItem('opening-bell-closed-panels-v1',JSON.stringify([...closedPanels])); } catch {}
+  }
+}
+let closedPanels = new Set();
+try {
+  const savedPanels = JSON.parse(localStorage.getItem('opening-bell-closed-panels-v1'));
+  if (Array.isArray(savedPanels)) closedPanels = new Set(savedPanels.filter(key => typeof key === 'string'));
+} catch {}
+document.querySelectorAll('[data-panel]').forEach(button => {
+  if (closedPanels.has(button.dataset.panel)) setPanel(button.dataset.panel,false,false);
+  button.addEventListener('click',() => setPanel(button.dataset.panel,button.getAttribute('aria-expanded') === 'false'));
+});
+function choose(symbol,focusTicket,focusChart = true) {
+  ticker = symbol;
+  chartMode = 'stock';
+  setPanel('performanceBody',true);
+  if (focusTicket) setPanel('ticketBody',true);
+  message = ''; error = false;
+  $('quantity').value = 1;
+  $('limitPrice').value = (close(ticker,state.day) / 100).toFixed(2);
+  renderMarket(); renderTicket(); renderChart();
+  if (focusTicket) $('ticketTitle').focus();
+  else if (focusChart) $('stockTab').focus();
+}
+$('filter').addEventListener('input',renderMarket);
+$('marketRows').addEventListener('click',event => {
+  const target = event.target.closest('button');
+  if (!target) return;
+  choose(target.dataset.trade || target.dataset.chart, Boolean(target.dataset.trade));
+});
+$('stockmanPicks').addEventListener('click',event => {
+  const target = event.target.closest('[data-pick]');
+  if (target) choose(target.dataset.pick,false);
+});
+$('accountTab').addEventListener('click',() => { chartMode='account'; renderChart(); });
+$('stockTab').addEventListener('click',() => { chartMode='stock'; renderChart(); });
+$('chart').addEventListener('pointermove',event => {
+  if (!chartView) return;
+  const {startX,dx,actual,comp,label,account,shownDays} = chartView;
+  const day = Math.max(0,Math.min(actual.length - 1,Math.round((event.offsetX-startX)/dx)));
+  $('chartHover').textContent = formatDate(shownDays[day]) + ' · ' + (account ? 'Portfolio ' : ticker + ' ') + label(actual[day]) +
+    (account ? ' · SPY ' + label(comp[day]) : '');
+  $('chartHover').hidden=false;
+});
+$('chart').addEventListener('pointerleave',() => { $('chartHover').hidden=true; });
+window.addEventListener('resize',() => {
+  renderChart();
+  document.querySelectorAll('[data-spark]').forEach(canvas => drawSpark(canvas,canvas.dataset.spark));
+});
+for (const action of ['buy','sell']) $(action).addEventListener('click',() => {
+  side=action; message=''; error=false; renderTicket();
+});
+for (const field of ['orderType','quantity','limitPrice']) $(field).addEventListener('input',() => {
+  message=''; error=false; renderTicket();
+});
+$('tradeForm').addEventListener('submit',event => {
+  event.preventDefault();
+  if (league) {
+    const type = $('orderType').value;
+    actInLeague({kind:'order', ticker, side, type, shares:$('quantity').valueAsNumber,
+      limit:type === 'limit' ? Math.round($('limitPrice').valueAsNumber * 100) : null},
+      () => { message = 'Order queued for ' + formatDate(dateAt(state.day + 1)) + '.'; });
+    return;
+  }
+  syncBeforeChange();
+  if (state.day >= LAST) { render(); return; }
+  const shares = $('quantity').valueAsNumber;
+  const type = $('orderType').value;
+  const limit = type === 'limit' ? Math.round($('limitPrice').valueAsNumber * 100) : null;
+  const reference = limit ?? close(ticker,state.day);
+  error = true;
+  if (!Number.isSafeInteger(shares) || shares < 1) message = 'Enter a whole number of shares.';
+  else if (type === 'limit' && (!Number.isSafeInteger(limit) || limit <= 0)) message = 'Enter a positive limit price.';
+  else if (side === 'buy' && reference * shares > availableCash()) message = 'Reduce the order size to fit your next-session cash.';
+  else if (side === 'sell' && shares > availableShares()) message = 'You can queue sales only for the shares you hold and have available.';
+  else {
+    state.orders.push({id:state.nextId++, ticker, side, shares, type, limit, reference});
+    storeAccount();
+    error = false;
+    message = 'Order queued for ' + formatDate(dateAt(state.day + 1)) + '.';
+  }
+  render();
+});
+$('orders').addEventListener('click',event => {
+  const button = event.target.closest('[data-cancel]');
+  if (!button) return;
+  if (league) {
+    actInLeague({kind:'cancel', id:Number(button.dataset.cancel)}, () => { message = 'Order canceled.'; });
+    return;
+  }
+  syncBeforeChange();
+  state.orders = state.orders.filter(order => order.id !== Number(button.dataset.cancel));
+  message = 'Order canceled.'; error = false;
+  storeAccount(); render();
+  ($('orders').querySelector('[data-cancel]') || $('advance')).focus();
+});
+$('advance').addEventListener('click',() => {
+  if (league) {
+    actInLeague({kind:'advance'}, result => {
+      $('announcer').textContent = formatDate(dateAt(state.day)) + '. ' + result.filled + ' filled, ' + result.unfilled + ' unfilled.';
+    });
+    return;
+  }
+  syncBeforeChange();
+  if (state.day >= LAST) { render(); return; }
+  const {filled,unfilled} = runSession(state);
+  message = ''; error = false;
+  storeAccount(); render();
+  $('announcer').textContent = formatDate(dateAt(state.day)) + '. ' + filled + ' filled, ' + unfilled + ' unfilled. Portfolio value ' + dollars(valuation(state)) + '.';
+});
+$('restart').addEventListener('click',() => { $('resetDialog').returnValue = ''; $('resetDialog').showModal(); });
+$('resetDialog').addEventListener('close',() => {
+  if ($('resetDialog').returnValue !== 'reset') return;
+  state = newAccount(); ticker = 'AAPL'; side = 'buy'; chartMode = 'account'; message = ''; error = false;
+  $('filter').value=''; $('orderType').value='market'; $('quantity').value=1;
+  $('limitPrice').value=(close(ticker,0)/100).toFixed(2);
+  storeAccount(); render();
+  $('announcer').textContent='Replay restarted with $10,000 in virtual cash.';
+});
+const LEAGUE_API = 'https://opening-bell-league.davesliozis.workers.dev';
+let league = null;
+let leagueBusy = false;
+let playerKey = readPlayerKey();
+
+async function leagueFetch(route, payload) {
+  const headers = {Authorization:'Bearer ' + playerKey};
+  const options = {headers, cache:'no-store'};
+  if (payload) {
+    headers['Content-Type'] = 'application/json';
+    options.method = 'POST';
+    options.body = JSON.stringify(payload);
+  }
+  const response = await fetch(LEAGUE_API.replace(/\/$/,'') + route, options);
+  const result = await response.json();
+  if (!response.ok) throw Object.assign(new Error(result.error || 'The league could not be reached.'),{status:response.status});
+  return result;
+}
+
+function renderLeague() {
+  $('leagueToggle').textContent = league ? 'Solo game' : 'Friends League';
+  $('restart').disabled = !!league || leagueBusy;
+  $('playerSelect').disabled = leagueBusy;
+  $('addProfile').disabled = leagueBusy;
+  $('editProfile').disabled = leagueBusy;
+  $('leagueToggle').disabled = leagueBusy;
+  $('leaguePanel').hidden = !league;
+  $('leagueRefresh').disabled = leagueBusy;
+  if (leagueBusy) {
+    for (const id of ['advance','queue']) $(id).disabled = true;
+    document.querySelectorAll('[data-cancel]').forEach(button => button.disabled = true);
+  }
+  if (!league) return;
+  $('boardDate').textContent = formatDate(dateAt(state.day),longDate);
+  const rows = league.standings.map(entry => {
+    const row = document.createElement('tr');
+    if (entry.you) row.className = 'league-self';
+    const rate = entry.value === null ? null : entry.value / START - 1;
+    const values = [entry.rank ?? '—', entry.name + (entry.you ? ' (you)' : ''),
+      entry.value === null ? '—' : dollars(entry.value), rate === null ? '—' : pct(rate), entry.reached + ' / ' + LAST];
+    for (const [index,value] of values.entries()) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      if (index !== 1) cell.className = 'num' + (index === 3 ? ' ' + colorClass(rate) : '');
+      row.append(cell);
+    }
+    return row;
+  });
+  $('boardRows').replaceChildren(...rows);
+}
+
+function applyLeague(result) {
+  league = result;
+  state = result.state;
+  message = ''; error = false;
+  render();
+}
+
+async function refreshLeague() {
+  if (leagueBusy) return;
+  leagueBusy = true;
+  renderLeague();
+  try {
+    applyLeague(await leagueFetch('/game'));
+    $('leagueStatus').textContent = 'Standings updated.';
+  } catch (failure) {
+    $('leagueStatus').textContent = failure.message;
+  } finally {
+    leagueBusy = false;
+    render();
+  }
+}
+
+async function actInLeague(payload, success) {
+  if (!league || leagueBusy) return;
+  leagueBusy = true;
+  renderLeague();
+  try {
+    const result = await leagueFetch('/action', {...payload, revision:league.revision});
+    applyLeague(result);
+    success(result.notice);
+    $('leagueStatus').textContent = '';
+  } catch (failure) {
+    if (failure.status === 409) {
+      try { applyLeague(await leagueFetch('/game')); } catch {}
+    }
+    $('leagueStatus').textContent = failure.message;
+    if (payload.kind === 'order') { message = failure.message; error = true; }
+  } finally {
+    leagueBusy = false;
+    render();
+  }
+}
+
+$('leagueToggle').addEventListener('click',async () => {
+  if (league) {
+    league = null;
+    state = readAccount(); message = ''; error = false;
+    render();
+    return;
+  }
+  if (playerKey) {
+    leagueBusy = true;
+    renderLeague();
+    try {
+      applyLeague(await leagueFetch('/game'));
+      $('leagueStatus').textContent = '';
+      setPanel('leagueBody',true);
+      $('leaguePanel').scrollIntoView({block:'nearest'});
+      return;
+    } catch (failure) {
+      if (failure.status !== 401) { $('leagueJoinFeedback').textContent = failure.message; }
+    } finally { leagueBusy = false; render(); }
+  }
+  $('leagueName').value = activeProfile.name === DEFAULT_PROFILE.name ? '' : activeProfile.name;
+  $('leagueCode').value = '';
+  $('leagueDialog').showModal();
+});
+$('leagueClose').addEventListener('click',() => $('leagueDialog').close());
+$('leagueRefresh').addEventListener('click',refreshLeague);
+$('leagueJoin').addEventListener('submit',async event => {
+  event.preventDefault();
+  if (leagueBusy) return;
+  leagueBusy = true;
+  $('leagueJoinButton').disabled = true;
+  $('leagueJoinFeedback').textContent = 'Joining league…';
+  if (!playerKey) {
+    playerKey = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2,'0')).join('');
+    try { localStorage.setItem(profileKey(PLAYER_KEY),playerKey); }
+    catch {
+      playerKey = '';
+      leagueBusy = false;
+      $('leagueJoinButton').disabled = false;
+      $('leagueJoinFeedback').textContent = 'Enable browser storage so that your player key can be saved.';
+      return;
+    }
+  }
+  try {
+    applyLeague(await leagueFetch('/join',{name:$('leagueName').value,code:$('leagueCode').value}));
+    $('leagueJoin').reset();
+    $('leagueJoinFeedback').textContent = '';
+    $('leagueStatus').textContent = '';
+    $('leagueDialog').close();
+    setPanel('leagueBody',true);
+    $('leaguePanel').scrollIntoView({block:'nearest'});
+  } catch (failure) {
+    $('leagueJoinFeedback').textContent = failure.message;
+  } finally {
+    leagueBusy = false;
+    $('leagueJoinButton').disabled = false;
+    render();
+  }
+});
+
+function renderProfiles() {
+  const select = $('playerSelect');
+  const profiles = readProfiles();
+  activeProfile = profiles.find(profile => profile.id === activeProfile.id) || activeProfile;
+  select.replaceChildren(...profiles.map(profile => {
+    const option = document.createElement('option');
+    option.value = profile.id;
+    option.textContent = profile.name;
+    return option;
+  }));
+  select.value = activeProfile.id;
+}
+
+let pendingProfileSync = false;
+function syncProfiles() {
+  if (leagueBusy) { pendingProfileSync = true; return; }
+  pendingProfileSync = false;
+  const profiles = readProfiles();
+  if (profiles.some(profile => profile.id === activeProfile.id)) renderProfiles();
+  else {
+    if ($('profileDialog').open) $('profileDialog').close();
+    if ($('deleteProfileDialog').open) $('deleteProfileDialog').close();
+    if ($('leagueDialog').open) $('leagueDialog').close();
+    if ($('resetDialog').open) $('resetDialog').close('cancel');
+    switchProfile(profiles[0],false);
+  }
+}
+
+async function switchProfile(profile, resumeLeague = true) {
+  if (leagueBusy || profile.id === activeProfile.id) return;
+  const wasInLeague = !!league;
+  activeProfile = profile;
+  try { localStorage.setItem(ACTIVE_PROFILE,profile.id); } catch {}
+  league = null;
+  playerKey = readPlayerKey();
+  state = readAccount();
+  ticker = 'AAPL'; side = 'buy'; chartMode = 'account'; message = ''; error = false;
+  $('filter').value = ''; $('orderType').value = 'market'; $('quantity').value = 1;
+  $('limitPrice').value = (close(ticker,state.day)/100).toFixed(2);
+  $('leagueJoin').reset();
+  $('leagueJoinFeedback').textContent = '';
+  $('leagueStatus').textContent = '';
+  $('announcer').textContent = 'Now playing as ' + activeProfile.name + '.';
+  renderProfiles();
+  if (resumeLeague && wasInLeague && playerKey) {
+    leagueBusy = true;
+    render();
+    try {
+      applyLeague(await leagueFetch('/game'));
+    } catch (failure) {
+      if (failure.status !== 401) $('announcer').textContent = 'Playing solo as ' + activeProfile.name + '. The league could not be reached.';
+    } finally {
+      leagueBusy = false;
+      render();
+    }
+  } else {
+    render();
+  }
+}
+
+$('playerSelect').addEventListener('change',() => {
+  const selected = readProfiles().find(profile => profile.id === $('playerSelect').value);
+  if (selected && !leagueBusy) switchProfile(selected);
+  else renderProfiles();
+});
+let editingProfileId = null;
+function openProfileDialog(editing) {
+  editingProfileId = editing ? activeProfile.id : null;
+  $('profileTitle').textContent = editing ? 'Edit player' : 'Add a player';
+  $('profileHelp').textContent = editing ? 'Choose a name for this player on this browser.' :
+    'Each player has a separate solo game and Friends League account on this browser.';
+  $('profileSubmit').textContent = editing ? 'Save name' : 'Add player';
+  $('deleteProfile').hidden = !editing;
+  $('profileName').value = editing ? activeProfile.name : '';
+  $('profileFeedback').textContent = '';
+  $('profileDialog').showModal();
+}
+$('addProfile').addEventListener('click',() => openProfileDialog(false));
+$('editProfile').addEventListener('click',() => openProfileDialog(true));
+$('profileCancel').addEventListener('click',() => $('profileDialog').close());
+$('profileForm').addEventListener('submit',event => {
+  event.preventDefault();
+  if (leagueBusy) return;
+  const name = $('profileName').value.trim().replace(/\s+/g,' ');
+  const profiles = readProfiles();
+  if (!name || name.length > 24) {
+    $('profileFeedback').textContent = 'Enter a name up to 24 characters.';
+    return;
+  }
+  if (profiles.some(profile => profile.id !== editingProfileId && profile.name.toLowerCase() === name.toLowerCase())) {
+    $('profileFeedback').textContent = 'That name is already used on this browser.';
+    return;
+  }
+  const profile = {id:editingProfileId || crypto.randomUUID(),name};
+  const updated = editingProfileId ? profiles.map(item => item.id === profile.id ? profile : item) : [...profiles,profile];
+  try {
+    saveProfiles(updated);
+  } catch {
+    $('profileFeedback').textContent = 'Browser storage must be available to save a player.';
+    return;
+  }
+  $('profileDialog').close();
+  if (editingProfileId) {
+    renderProfiles();
+    $('announcer').textContent = 'Player renamed to ' + profile.name + '.';
+    $('editProfile').focus();
+  } else {
+    switchProfile(profile);
+    $('playerSelect').focus();
+  }
+});
+
+let profileToDelete = null;
+$('deleteProfile').addEventListener('click',() => {
+  if (leagueBusy || editingProfileId !== activeProfile.id) return;
+  profileToDelete = activeProfile;
+  $('deleteProfileCopy').textContent = 'Deleting ' + profileToDelete.name +
+    ' permanently removes their solo save and their access to Friends League from this browser. If they joined the league, their standings entry stays visible.';
+  $('deleteProfileFeedback').textContent = '';
+  $('profileDialog').close();
+  $('deleteProfileDialog').showModal();
+});
+$('deleteProfileCancel').addEventListener('click',() => {
+  $('deleteProfileDialog').close();
+  $('editProfile').focus();
+});
+$('deleteProfileForm').addEventListener('submit',event => {
+  event.preventDefault();
+  if (leagueBusy || !profileToDelete || profileToDelete.id !== activeProfile.id) return;
+  const removed = profileToDelete;
+  const remaining = readProfiles().filter(profile => profile.id !== removed.id);
+  if (!remaining.length) remaining.push({id:crypto.randomUUID(),name:DEFAULT_PROFILE.name});
+  try {
+    saveProfiles(remaining);
+    localStorage.removeItem(profileKey(STORAGE,removed));
+    localStorage.removeItem(profileKey(PLAYER_KEY,removed));
+  } catch {
+    $('deleteProfileFeedback').textContent = 'Browser storage is unavailable. The save could not be cleared.';
+    return;
+  }
+  profileToDelete = null;
+  $('deleteProfileDialog').close();
+  switchProfile(remaining[0],false);
+  $('announcer').textContent = removed.name + ' was deleted. Now playing as ' + activeProfile.name + '.';
+  $('playerSelect').focus();
+});
+
+$('limitPrice').value = (close(ticker,state.day)/100).toFixed(2);
+renderProfiles();
+render();
+</script>
+</body>
+</html>
