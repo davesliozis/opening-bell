@@ -46,8 +46,9 @@ function search() {
   for (const {section,terms} of groups) {
     let count = 0;
     for (const term of terms) {
-      const copy = normalize(term.textContent.replace(/([a-z])([A-Z])/g,'$1 $2'));
-      term.hidden = !tokens.every(token=>copy.includes(token));
+      const copy = normalize([...term.children].map(element => element.textContent).join(' '));
+      const words = copy.split(' ');
+      term.hidden = !tokens.every(token => token.length < 3 ? words.includes(token) : copy.includes(token));
       if (!term.hidden) count++;
     }
     section.hidden = count === 0;
