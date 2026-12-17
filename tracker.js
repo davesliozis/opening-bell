@@ -6,6 +6,7 @@ const SUGGESTED = [['NASDAQ','AAPL'],['NASDAQ','MSFT'],['NASDAQ','NVDA'],['NYSE'
 const PROFILE_LIST = 'opening-bell-profiles-v1';
 const ACTIVE = 'opening-bell-active-profile-v1';
 const KEY = 'opening-bell-tracker-v1:';
+const FEED = 'opening-bell-tracker-feed-v1:';
 const DEFAULT = {id:'default',name:'Player 1'};
 const rates = new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero'});
 const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
@@ -44,7 +45,11 @@ let state = loadAccount();
 let active = Object.keys(state.watch)[0] || 'NASDAQ:AAPL';
 let chartSymbol = '';
 let busy = false;
-let dataKey = '';
+function readFeed() {
+  try { return localStorage.getItem(FEED+player.id)||''; } catch { return ''; }
+}
+let dataKey = readFeed();
+let checkedAt=0;
 let lastCheck = '';
 function save(next) {
   try {
@@ -122,24 +127,59 @@ function processCloses(account) {
 function renderChart() {
   if (chartSymbol===active) return;
   chartSymbol=active;
-  const root=$('marketChart');
-  root.replaceChildren();
+  const frame=make('iframe',null,'widget-frame');
+  frame.title=active.split(':')[1]+' Market Quote';
+  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+  frame.src='./market-widget.html?symbol='+encodeURIComponent(active);
   $('marketLabel').textContent=active.split(':')[1];
-  const outer=make('div',null,'tradingview-widget-container');
-  outer.append(make('div',null,'tradingview-widget-container__widget'));
-  const attribution=make('div',null,'tradingview-widget-copyright');
-  const link=make('a',active.split(':')[1]+' quote and market data by TradingView');
-  link.href='https://www.tradingview.com/symbols/'+active.replace(':','-')+'/';
-  link.target='_blank'; link.rel='noopener';
-  attribution.append(link); outer.append(attribution);
-  const script=make('script');
-  script.type='text/javascript';
-  script.async=true;
-  script.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
-  script.textContent=JSON.stringify({symbols:[[active,active+'|1D']],width:'100%',height:276,locale:'en',
-    colorTheme:'light',showVolume:false,showMA:false,hideDateRanges:true,hideMarketStatus:false,
-    chartType:'area',chartOnly:false});
-  outer.append(script); root.append(outer);
+  $('marketChart').replaceChildren(frame);
+}
+const lineColors=['#6172c5','#bf257e','#c74125','#8b6800','#803c9b','#008178','#944456','#1b5380'];
+function performanceSeries(account){
+  return Object.keys(account.positions).map((symbol,index)=>{
+    const first=account.orders.find(o=>o.symbol===symbol&&o.side==='buy'&&o.status==='Filled');
+    if(!first)return null;
+    const points=getLatest(account.prices[symbol]).reverse().filter(([day])=>day>=first.day)
+      .map(([day,close])=>[day,close/first.price-1]);
+    return {symbol,points,color:lineColors[index%lineColors.length]};
+  }).filter(series=>series?.points.length);
+}
+function renderPerformance(){
+  const series=performanceSeries(state);
+  $('performanceEmpty').hidden=series.length>0;
+  $('performancePlot').hidden=!series.length;
+  if(!series.length)return;
+  $('performanceLegend').replaceChildren(...series.map(({symbol,points,color})=>{
+    const line=make('i');line.style.background=color;
+    const label=make('li');label.append(line,make('span',symbol.split(':')[1]+' '+rates.format(points.at(-1)[1])));
+    return label;
+  }));
+  const canvas=$('performanceChart');
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const ratio=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  const ctx=canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const points=series.flatMap(item=>item.points);
+  const days=[...new Set(points.map(([day])=>day))].sort();
+  const nums=points.map(([,value])=>value),high=Math.max(.01,...nums),low=Math.min(-.01,...nums);
+  const pad=(high-low)*.12;
+  const left=54,right=w-12,top=12,bottom=h-29;
+  const xpos=day=>left+(right-left)*days.indexOf(day)/Math.max(days.length-1,1);
+  const ypos=value=>top+(bottom-top)*(high+pad-value)/(high-low+2*pad);
+  ctx.font='11px system-ui';ctx.textBaseline='middle';ctx.fillStyle='#6b5369';
+  for(const v of [...new Set([high,0,low])]){
+    const y=ypos(v);ctx.textAlign='right';ctx.fillText(rates.format(v),left-7,y);
+    ctx.strokeStyle='#e4d4e3';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+  }
+  ctx.textAlign='left';ctx.fillText(days[0],left,h-11);
+  if(days.length>1&&w>210){ctx.textAlign='right';ctx.fillText(days.at(-1),right,h-11);}
+  for(const {points:values,color} of series){
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();
+    values.forEach(([day,value],index)=>index?ctx.lineTo(xpos(day),ypos(value)):ctx.moveTo(xpos(day),ypos(value)));ctx.stroke();
+    const [day,value]=values.at(-1);ctx.beginPath();ctx.arc(xpos(day),ypos(value),3.3,0,2*Math.PI);ctx.fill();
+  }
 }
 function render() {
   $('player').value=player.id;
@@ -149,6 +189,10 @@ function render() {
   $('cash').textContent=money(state.cash);
   $('reserved').textContent=money(values.settling);
   $('holdValue').textContent=money(values.value);
+  $('allocation').setAttribute('aria-label','Portfolio allocation: '+money(state.cash)+' settled cash, '+money(values.value)+' in stocks, '+money(values.settling)+' unsettled.');
+  for (const [id,value] of [['allocCash',state.cash],['allocStock',values.value],['allocPending',values.settling]]) {
+    $(id).style.width=(values.total?value/values.total*100:0)+'%';
+  }
   $('refresh').disabled=busy || !Object.keys(state.watch).length || !dataKey;
   $('disconnect').disabled=busy || !dataKey;
   $('autoStatus').textContent=busy?'Checking daily closes…':dataKey?(lastCheck || 'Connected for this tab'):'Automatic closing prices are off';
@@ -203,6 +247,7 @@ function render() {
   }));
   $('emptyOrders').hidden=state.orders.length>0;
   renderChart();
+  renderPerformance();
 }
 function addStock(symbol) {
   if (busy) return;
@@ -250,6 +295,7 @@ async function refreshPrices() {
   const requested=loadAccount();
   const symbols=Object.entries(requested.watch);
   if (!symbols.length) return;
+  checkedAt=Date.now();
   busy=true; render();
   const received={};
   const failed=[];
@@ -284,13 +330,23 @@ async function refreshPrices() {
   } finally { busy=false; render(); }
 }
 
+for (const [button,panel] of [['openWatchlist','watchSettings'],['openPrices','priceSettings']]) {
+  $(button).addEventListener('click',()=>{
+    $(panel).open=true;
+    $(panel).scrollIntoView({block:'start'});
+    $(panel).querySelector('summary').focus({preventScroll:true});
+  });
+}
 $('player').replaceChildren(...profiles.map(p=>new Option(p.name,p.id)));
 $('player').addEventListener('change',()=>{
   if (busy) return;
   player=profiles.find(p=>p.id===$('player').value)||profiles[0];
   try { localStorage.setItem(ACTIVE,player.id); } catch {}
-  state=loadAccount(); active=Object.keys(state.watch)[0]||'NASDAQ:AAPL'; dataKey=''; lastCheck='';
+  state=loadAccount(); active=Object.keys(state.watch)[0]||'NASDAQ:AAPL'; dataKey=readFeed(); lastCheck=''; checkedAt=0;
+  $('rememberFeed').checked=!!dataKey;
+  window.loadOpeningBellLayout(player.id);
   setNotice('Now tracking as '+player.name+'.'); render();
+  if(dataKey)refreshPrices();
 });
 $('suggestions').replaceChildren(...SUGGESTED.map(([exchange,ticker])=>{
   const button=make('button',ticker,'small-button');button.type='button';
@@ -319,19 +375,34 @@ $('feedForm').addEventListener('submit',event=>{
   event.preventDefault(); if (busy) return;
   dataKey=$('feedKey').value.trim();
   $('feedKey').value='';lastCheck='';
+  try {
+    if ($('rememberFeed').checked) localStorage.setItem(FEED+player.id,dataKey);
+    else localStorage.removeItem(FEED+player.id);
+  } catch {
+    $('rememberFeed').checked=false;
+    setNotice('This browser could not remember the key. The feed is available until you close or reload this page.',true);
+  }
   render();
   if (dataKey) refreshPrices();
 });
 $('refresh').addEventListener('click',refreshPrices);
 $('disconnect').addEventListener('click',()=>{
   if (busy) return;
-  dataKey='';lastCheck='';setNotice('Personal data feed disconnected.');render();
+  dataKey='';lastCheck='';$('rememberFeed').checked=false;
+  try { localStorage.removeItem(FEED+player.id); } catch {}
+  setNotice('Personal data feed disconnected.');render();
 });
 $('closeDate').value=marketDay();
 window.addEventListener('storage',event=>{
   if (event.key===KEY+player.id&&!busy) { state=loadAccount();render(); }
 });
-window.addEventListener('focus',()=>{
-  if (dataKey && !busy) refreshPrices();
-});
+function checkFeed() {
+  if(dataKey&&!busy&&(!checkedAt||Date.now()-checkedAt>=15*60*1000))refreshPrices();
+}
+window.addEventListener('focus',checkFeed);
+window.addEventListener('resize',renderPerformance);
+setInterval(()=>{if(!document.hidden)checkFeed();},15*60*1000);
+$('rememberFeed').checked=!!dataKey;
+window.loadOpeningBellLayout(player.id);
 render();
+checkFeed();
