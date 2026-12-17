@@ -15,8 +15,24 @@ if (symbol && /^(NASDAQ|NYSE|AMEX):[A-Z][A-Z0-9.\-]{0,9}$/.test(symbol)) {
  shell.append(script);
  link('View Quote on TradingView','https://www.tradingview.com/symbols/'+symbol.replace(':','-')+'/');
 } else {
- const movers=document.createElement('tv-market-overview');movers.setAttribute('mode','market-movers');root.append(movers);
- const script=document.createElement('script');script.type='module';script.src='https://widgets.tradingview-widget.com/w/en/tv-market-overview.js';root.append(script);
- link('View U.S. Market Movers on TradingView','https://www.tradingview.com/markets/stocks-usa/market-movers-gainers/');
+ const shell=document.createElement('div');
+ shell.className='tradingview-widget-container';
+ const panel=document.createElement('div');
+ panel.className='tradingview-widget-container__widget';
+ const attribution=document.createElement('div');
+ attribution.className='tradingview-widget-copyright';
+ const provider=document.createElement('a');
+ provider.href='https://www.tradingview.com/markets/stocks-usa/market-movers-gainers/';
+ provider.target='_blank';
+ provider.rel='noopener noreferrer';
+ provider.textContent='U.S. Market Movers by TradingView';
+ attribution.append(provider);
+ const script=document.createElement('script');
+ script.async=true;
+ script.src='https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js';
+ script.textContent=JSON.stringify({exchange:'US',showChart:false,colorTheme:'light',locale:'en',
+   dateRange:'1D',width:'100%',height:335,showSymbolLogo:true,showFloatingTooltip:true});
+ shell.append(panel,attribution,script);
+ root.append(shell);
 }
 </script></body></html>
