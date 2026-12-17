@@ -129,10 +129,16 @@ function renderChart() {
   chartSymbol=active;
   const frame=make('iframe',null,'widget-frame');
   frame.title=active.split(':')[1]+' Market Quote';
-  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
-  frame.src='./market-widget.html?symbol='+encodeURIComponent(active);
+  frame.loading='lazy';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  const config={symbols:[[active,active+'|1D']],width:'100%',height:276,colorTheme:'light',hideDateRanges:true,
+    chartType:'area',utm_source:location.hostname,utm_medium:'widget',utm_campaign:'symbol-overview'};
+  frame.src='https://www.tradingview-widget.com/embed-widget/symbol-overview/?locale=en#'+encodeURIComponent(JSON.stringify(config));
   $('marketLabel').textContent=active.split(':')[1];
-  $('marketChart').replaceChildren(frame);
+  const link=make('a',active.split(':')[1]+' Quote by TradingView','small-link');
+  link.href='https://www.tradingview.com/symbols/'+active.replace(':','-')+'/';
+  link.target='_blank';link.rel='noopener noreferrer';
+  $('marketChart').replaceChildren(frame,link);
 }
 const lineColors=['#6172c5','#bf257e','#c74125','#8b6800','#803c9b','#008178','#944456','#1b5380'];
 function performanceSeries(account){
