@@ -16,18 +16,22 @@
 .sparkcol{width:120px}.spark-thumb{display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#f8f8f0;padding:2px 5px}.spark-thumb:hover{border-color:#76917b}.spark{width:86px;height:28px}.stockman{background:#edf3e6}.stockman-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.stockman-icon{width:41px;height:41px;display:grid;place-items:center;background:#d8edc1;border:1px solid #aec7a0;border-radius:50%;font-size:23px;flex:none}.stockman h2{font-family:Georgia,serif;font-size:25px;font-weight:600}.stockman-copy{color:var(--muted);font-size:13px;line-height:1.45}.stockman ul{list-style:none;margin:9px 0 0;padding:0}.stockman li+li{border-top:1px solid #d4dfce}.stockman-pick{width:100%;background:transparent;border:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 3px;text-align:left;border-radius:5px}.stockman-pick:hover{background:#dcead4}.stockman-pick strong{font-size:14px;display:block}.stockman-pick small{display:block;color:var(--muted);font-size:12px}.stockman-pick .mono{font-weight:700;font-size:14px}
 @media(max-width:850px){.sparkcol{display:table-cell}.spark{width:58px;height:23px}.sparkcol{width:auto}}
 @media(max-width:680px){.stockman{order:2}.ticket{order:3}.positions{order:4}.orders{order:5}.rule{order:6}.market th,.market td{padding-left:6px;padding-right:6px}.market th:first-child,.market td:first-child{padding-left:11px}.market th:last-child,.market td:last-child{padding-right:11px}.market .trade{padding:4px 7px}.spark{width:53px}}
+.intro-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.league-panel{margin-bottom:14px}.league-panel .table-wrap{margin-top:9px}.league-self{background:#edf3e6}.league-dialog .field{margin-bottom:10px}.league-dialog form{display:block}.league-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="mark" aria-hidden="true"><span><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i></span></div>Opening Bell</div><div class="mode">VIRTUAL CASH ACCOUNT</div></div></header>
 <main class="wrap">
-  <div class="intro"><div><h1>Market replay</h1><p>Start with $10,000 in virtual cash. Can you beat the S&amp;P 500 ETF?</p></div><button class="button" id="restart" type="button">Restart</button></div>
+  <div class="intro"><div><h1>Market replay</h1><p>Start with $10,000 in virtual cash. Can you beat the S&amp;P 500 ETF?</p></div><div class="intro-controls"><button class="button" id="leagueToggle" type="button">Friends league</button><button class="button" id="restart" type="button">Restart</button></div></div>
   <section class="session" aria-label="Replay controls"><div><span class="eyebrow" id="dateLabel">Replay date · Market closed</span><strong id="sessionDate"></strong></div><div class="session-progress"><small id="progressLabel"></small><div class="meter" aria-hidden="true"><i id="meter"></i></div></div><button class="button primary" id="advance" type="button">Next trading day</button></section>
   <section class="metrics" aria-label="Account summary">
     <div class="metric"><span class="eyebrow">Portfolio value</span><strong id="equity"></strong><small id="return"></small></div>
     <div class="metric"><span class="eyebrow">Settled cash</span><strong id="cash"></strong><small>Cash available in your account</small></div>
     <div class="metric"><span class="eyebrow">Unsettled cash</span><strong id="unsettled"></strong><small id="settlement"></small></div>
     <div class="metric"><span class="eyebrow">SPY benchmark</span><strong id="benchmark"></strong><small>Return since replay start</small></div>
+  </section>
+  <section class="card pad league-panel" id="leaguePanel" aria-labelledby="leagueHeading" hidden><div class="head"><div><h2 id="leagueHeading">Friends league</h2><p class="subtle">Standings at the close on <span id="boardDate"></span></p></div><button class="button" id="leagueRefresh" type="button">Refresh</button></div>
+    <div class="table-wrap"><table><thead><tr><th class="num" scope="col">Place</th><th scope="col">Player</th><th class="num" scope="col">Portfolio</th><th class="num" scope="col">Return</th><th class="num" scope="col">Sessions played</th></tr></thead><tbody id="boardRows"></tbody></table></div><p class="feedback" id="leagueStatus" role="status"></p>
   </section>
   <div class="grid">
     <div class="stack main-stack">
@@ -59,6 +63,7 @@
   <div class="live" id="announcer" aria-live="polite"></div>
 </main>
 <dialog id="resetDialog"><h2>Restart market replay?</h2><p>This clears your trades and returns your account to $10,000 in virtual cash.</p><form method="dialog"><button class="button" value="cancel" autofocus>Keep playing</button><button class="button primary" value="reset">Restart replay</button></form></dialog>
+<dialog id="leagueDialog" class="league-dialog"><h2>Join the friends league</h2><p>Everyone starts with $10,000 and plays the same 40 trading sessions. Standings compare portfolios at the same market close.</p><form id="leagueJoin"><label class="field">Display name<input id="leagueName" autocomplete="nickname" minlength="2" maxlength="24" required></label><label class="field">Invite code<input id="leagueCode" type="password" autocomplete="off" maxlength="100" required></label><p class="feedback" id="leagueJoinFeedback" role="status"></p><div class="league-actions"><button type="button" class="button" id="leagueClose">Cancel</button><button type="submit" class="button primary" id="leagueJoinButton">Join league</button></div></form></dialog>
 <script>
 const {times, data} = {"times":["2025-11-03","2025-11-04","2025-11-05","2025-11-06","2025-11-07","2025-11-10","2025-11-11","2025-11-12","2025-11-13","2025-11-14","2025-11-17","2025-11-18","2025-11-19","2025-11-20","2025-11-21","2025-11-24","2025-11-25","2025-11-26","2025-11-28","2025-12-01","2025-12-02","2025-12-03","2025-12-04","2025-12-05","2025-12-08","2025-12-09","2025-12-10","2025-12-11","2025-12-12","2025-12-15","2025-12-16","2025-12-17","2025-12-18","2025-12-19","2025-12-22","2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2025-12-31"],"data":{"AAPL":[[27042,27085,26625,26905],[26832,27149,26762,27004],[26861,27170,26693,27014],[26789,27340,26789,26977],[26980,27229,26677,26847],[26896,27373,26745,26943],[26981,27591,26980,27525],[27500,27573,27170,27347],[27411,27670,27209,27295],[27105,27596,26960,27241],[26881,27049,26573,26746],[26999,27071,26532,26744],[26552,27221,26550,26856],[27083,27543,26592,26625],[26595,27333,26567,27149],[27090,27700,27090,27592],[27527,28038,27525,27697],[27696,27953,27663,27755],[27726,27900,27599,27885],[27801,28342,27614,28310],[28300,28740,28263,28619],[28620,28862,28330,28415],[28410,28473,27859,28070],[28054,28114,27805,27878],[27813,27967,27615,27789],[27816,28003,27692,27718],[27775,27975,27644,27878],[27910,27959,27381,27803],[27790,27922,27682,27828],[28015,28015,27284,27411],[27282,27550,27179,27461],[27501,27616,27164,27184],[27361,27363,26695,27219],[27214,27460,26990,27367],[27286,27388,27050,27097],[27084,27250,26956,27236],[27234,27543,27219,27381],[27416,27537,27286,27340],[27269,27436,27235,27376],[27281,27408,27228,27308],[27306,27368,27175,27186]],"MSFT":[[51980,52496,51459,51703],[51176,51555,50784,51433],[51330,51483,50657,50716],[50566,50570,49581,49710],[49694,49938,49325,49682],[50004,50685,49880,50600],[50480,50960,50235,50868],[50936,51167,49912,51114],[51031,51350,50129,50329],[49823,51160,49744,51018],[50845,51212,50491,50749],[49537,50298,48678,49379],[49010,49519,48283,48712],[49271,49357,47550,47843],[47850,47892,46827,47212],[47500,47690,46802,47400],[47407,47915,46489,47699],[48631,48831,48120,48550],[48760,49263,48665,49201],[48844,48986,48465,48674],[48671,49350,48632,49000],[47632,48424,47520,47773],[47976,48132,47649,48084],[48251,48340,47888,48316],[48488,49230,48438,49102],[48910,49212,48850,49202],[48403,48425,47508,47856],[47663,48603,47586,48347],[47982,48245,47634,47853],[48010,48072,47252,47482],[47190,47789,47088,47639],[47690,48000,47500,47612],[47819,48960,47789,48398],[48736,48785,48249,48592],[48612,48873,48269,48492],[48498,48783,48474,48685],[48568,48916,48483,48802],[48670,48812,48596,48771],[48486,48835,48418,48710],[48593,48968,48550,48748],[48784,48814,48330,48362]],"NVDA":[[20808,21134,20556,20688],[20300,20397,19793,19869],[19877,20292,19465,19521],[19642,19762,18638,18808],[18490,18832,17891,18815],[19511,19994,19379,19905],[19516,19542,19130,19316],[19572,19589,19113,19380],[19105,19144,18385,18686],[18286,19101,18058,19017],[18597,18900,18432,18660],[18338,18480,17965,18136],[18479,18785,18283,18652],[19595,19600,17985,18064],[18124,18456,17293,17888],[17949,18350,17648,18255],[17491,17816,16955,17782],[18163,18291,17824,18026],[17901,17929,17650,17700],[17476,18030,17368,17992],[18176,18566,18000,18146],[18108,18245,17911,17959],[18162,18451,17996,18338],[18389,18466,18091,18241],[18264,18800,18240,18555],[18556,18572,18332,18497],[18497,18548,18203,18378],[18028,18132,17662,18093],[18111,18282,17462,17502],[17794,17841,17503,17629],[17626,17849,17490,17772],[17610,17613,17031,17094],[17453,17615,17182,17414],[17666,18145,17634,18099],[18392,18416,18235,18369],[18297,18933,18290,18921],[18794,18891,18659,18861],[18992,19269,18800,19053],[18771,18875,18591,18822],[18824,18899,18693,18754],[18957,19056,18649,18650]],"AMZN":[[25536,25860,25290,25400],[25038,25701,24866,24932],[24903,25100,24616,25020],[24916,25038,24217,24304],[24290,24490,23849,24441],[24834,25175,24559,24840],[24841,24975,24723,24910],[25024,25037,24375,24420],[24305,24375,23650,23758],[23506,23873,23289,23469],[23325,23460,22919,23287],[22810,23020,22242,22255],[22374,22374,21852,22269],[22705,22741,21674,21714],[21634,22221,21518,22069],[22256,22733,22227,22628],[22638,23052,22380,22967],[23074,23175,22877,22916],[23124,23328,23022,23322],[23322,23580,23225,23388],[23500,23897,23355,23442],[23335,23338,23061,23238],[23277,23350,22680,22911],[23032,23124,22855,22953],[22959,23083,22627,22689],[22684,22857,22511,22792],[22881,23242,22846,23178],[23071,23211,22869,23028],[22987,23008,22512,22619],[22793,22793,22150,22254],[22303,22366,22113,22256],[22466,22519,22099,22127],[22571,22922,22441,22676],[22676,22913,22558,22735],[22861,22948,22671,22843],[22906,23244,22873,23214],[23213,23295,23133,23238],[23203,23299,23118,23252],[23194,23260,23077,23207],[23121,23277,23020,23253],[23291,23299,23012,23082]],"GOOGL":[[28218,28553,27980,28372],[27675,28127,27626,27754],[27887,28642,27734,28431],[28533,28835,28114,28475],[28320,28378,27519,27883],[28442,29080,28286,29010],[28775,29192,28732,29131],[29168,29200,28369,28671],[28234,28284,27724,27857],[27140,27856,27070,27641],[28577,29395,28357,28502],[28792,28880,27820,28428],[28716,30381,28663,29281],[30454,30642,28867,28945],[29642,30392,29385,29966],[31113,31948,30960,31858],[32621,32883,31765,32344],[32068,32450,31679,31995],[32337,32685,31679,32018],[31770,31985,31389,31489],[31674,31838,31391,31581],[31589,32158,31410,31963],[32223,32236,31470,31762],[31949,32316,31917,32127],[32005,32044,31122,31372],[31237,31799,31189,31708],[31583,32131,31468,32021],[32008,32112,30860,31243],[31370,31487,30556,30929],[31131,31142,30488,30822],[30494,31077,30259,30657],[30801,30809,29612,29672],[30172,30396,29923,30246],[30173,30725,30097,30716],[30988,31013,30530,30978],[30963,31494,30932,31435],[31477,31508,31192,31409],[31448,31508,31227,31351],[31137,31402,31062,31356],[31250,31695,31246,31385],[31285,31458,31144,31300]],"JPM":[[31100,31232,30621,30935],[30671,31222,30510,30925],[30961,31310,30563,31168],[31099,31484,31026,31342],[31189,31443,30764,31421],[31500,31956,31421,31689],[31750,31905,31528,31562],[31626,32225,31621,32041],[31923,32063,30910,30948],[30751,30764,30123,30361],[30400,30559,29767,30037],[29950,30294,29702,29941],[29974,30445,29926,30327],[30634,30992,29816,29838],[30129,30168,29281,29802],[29824,29982,29451,29800],[30005,30450,29556,30300],[30500,30852,30320,30764],[30910,31372,30824,31308],[31295,31404,30854,30892],[30874,31048,30709,30788],[30720,31236,30680,31213],[31326,31849,31300,31610],[31564,31848,31468,31504],[31506,31647,31335,31521],[31495,31880,30002,30051],[30050,31119,29846,31011],[30924,31800,30924,31738],[31968,32027,31660,31852],[31959,32288,31839,32002],[31909,31952,31440,31555],[31843,31937,31466,31498],[31600,31770,31222,31300],[31379,31856,31319,31721],[31751,32323,31751,32309],[32361,32778,32309,32593],[32624,32999,32550,32917],[32911,33086,32654,32791],[32700,32777,32353,32375],[32481,32494,32249,32342],[32434,32488,32204,32222]],"XOM":[[11450,11499,11364,11376],[11338,11435,11251,11414],[11409,11518,11367,11368],[11364,11494,11364,11450],[11521,11750,11490,11722],[11744,11845,11545,11822],[11883,12081,11883,11978],[11910,11928,11779,11812],[11863,11976,11828,11879],[11845,11948,11666,11929],[11897,11950,11711,11768],[11726,11948,11648,11903],[11685,11818,11593,11735],[11798,11900,11674,11702],[11699,11738,11565,11708],[11720,11720,11474,11597],[11518,11590,11419,11451],[11441,11574,11431,11477],[11495,11874,11482,11592],[11610,11741,11610,11663],[11644,11660,11469,11538],[11594,11798,11588,11780],[11750,11834,11666,11714],[11675,11878,11641,11654],[11583,11700,11504,11598],[11690,12047,11689,11825],[11872,11986,11837,11954],[11911,12036,11906,11954],[11944,11992,11831,11882],[11901,11903,11685,11776],[11677,11684,11461,11468],[11521,11762,11517,11741],[11699,11699,11563,11654],[11675,11757,11595,11669],[11733,11846,11733,11815],[11847,12003,11832,11942],[11933,12005,11912,11922],[11889,11955,11853,11911],[12015,12130,11940,12053],[12110,12180,12063,12099],[12118,12126,11986,12034]],"SPY":[[68567,68580,67994,68334],[67611,67996,67458,67524],[67498,68086,67417,67758],[67647,67738,66872,67031],[66791,67108,66121,67097],[67724,68218,67503,68144],[67995,68357,67873,68300],[68479,68496,68095,68338],[68050,68086,67052,67204],[66538,67566,66326,67193],[66970,67371,66217,66567],[66210,66512,65586,66008],[66078,66734,65875,66263],[67291,67556,65189,65253],[65505,66455,65085,65903],[66269,67006,66159,66873],[66863,67621,66448,67502],[67763,68170,67672,67968],[68086,68366,68050,68339],[67881,68299,67874,68027],[68192,68382,67933,68153],[68057,68491,67969,68389],[68530,68537,68134,68439],[68547,68839,68458,68569],[68659,68664,68157,68363],[68315,68538,68259,68304],[68256,68897,68131,68757],[68514,68925,68216,68917],[68817,68888,67917,68176],[68574,68576,67925,68073],[67923,68108,67498,67887],[67989,68043,67120,67140],[67760,68074,67490,67647],[67659,68109,67647,68059],[68394,68536,68059,68483],[68392,68820,68387,68796],[68795,69083,68780,69038],[69064,69166,68927,69031],[68754,68920,68607,68785],[68745,68855,68658,68701],[68714,68736,68171,68192]]}};
 const {warmDates, warmPrices} = {"warmDates":["2025-10-21","2025-10-22","2025-10-23","2025-10-24","2025-10-27","2025-10-28","2025-10-29","2025-10-30","2025-10-31"],"warmPrices":{"AAPL":[26277,25845,25958,26282,26881,26900,26970,27140,27037],"MSFT":[51766,52054,52056,52361,53152,54207,54155,52576,51781],"NVDA":[18116,18028,18216,18626,19149,20103,20704,20289,20249],"AMZN":[22203,21795,22109,22421,22697,22925,23030,22286,24422],"GOOGL":[25046,25169,25308,25992,26927,26747,27457,28148,28119],"JPM":[29709,29411,29454,30044,30415,30536,30551,30944,31112],"XOM":[11271,11471,11598,11539,11594,11503,11645,11469,11436],"SPY":[67129,66780,67176,67725,68524,68706,68739,67983,68206]}};
@@ -163,7 +168,7 @@ let chartView;
 let message = '';
 let error = false;
 let storageListener = event => {
-  if (event.key === STORAGE) { state = readAccount(); message = ''; error = false; render(); }
+  if (event.key === STORAGE && !league) { state = readAccount(); message = ''; error = false; render(); }
 };
 window.addEventListener('storage', storageListener);
 function syncBeforeChange() {
@@ -360,7 +365,7 @@ function renderChart() {
   drawLine(ctx,points(actual),'#21623d',2.4);
   chartView = {startX,dx,actual,comp,label,account,shownDays};
 }
-function render() { renderSummary(); renderMarket(); renderStockman(); renderHoldings(); renderOrders(); renderTicket(); renderChart(); }
+function render() { renderSummary(); renderMarket(); renderStockman(); renderHoldings(); renderOrders(); renderTicket(); renderChart(); renderLeague(); }
 function choose(symbol,focusTicket,focusChart = true) {
   ticker = symbol;
   chartMode = 'stock';
@@ -404,6 +409,13 @@ for (const field of ['orderType','quantity','limitPrice']) $(field).addEventList
 });
 $('tradeForm').addEventListener('submit',event => {
   event.preventDefault();
+  if (league) {
+    const type = $('orderType').value;
+    actInLeague({kind:'order', ticker, side, type, shares:$('quantity').valueAsNumber,
+      limit:type === 'limit' ? Math.round($('limitPrice').valueAsNumber * 100) : null},
+      () => { message = 'Order queued for ' + formatDate(dateAt(state.day + 1)) + '.'; });
+    return;
+  }
   syncBeforeChange();
   if (state.day >= LAST) { render(); return; }
   const shares = $('quantity').valueAsNumber;
@@ -426,6 +438,10 @@ $('tradeForm').addEventListener('submit',event => {
 $('orders').addEventListener('click',event => {
   const button = event.target.closest('[data-cancel]');
   if (!button) return;
+  if (league) {
+    actInLeague({kind:'cancel', id:Number(button.dataset.cancel)}, () => { message = 'Order canceled.'; });
+    return;
+  }
   syncBeforeChange();
   state.orders = state.orders.filter(order => order.id !== Number(button.dataset.cancel));
   message = 'Order canceled.'; error = false;
@@ -433,6 +449,12 @@ $('orders').addEventListener('click',event => {
   ($('orders').querySelector('[data-cancel]') || $('advance')).focus();
 });
 $('advance').addEventListener('click',() => {
+  if (league) {
+    actInLeague({kind:'advance'}, result => {
+      $('announcer').textContent = formatDate(dateAt(state.day)) + '. ' + result.filled + ' filled, ' + result.unfilled + ' unfilled.';
+    });
+    return;
+  }
   syncBeforeChange();
   if (state.day >= LAST) { render(); return; }
   const {filled,unfilled} = runSession(state);
@@ -449,6 +471,155 @@ $('resetDialog').addEventListener('close',() => {
   storeAccount(); render();
   $('announcer').textContent='Replay restarted with $10,000 in virtual cash.';
 });
+const LEAGUE_API = 'https://opening-bell-league.davesliozis.workers.dev';
+const PLAYER_KEY = 'opening-bell-friends-key-v1';
+let league = null;
+let leagueBusy = false;
+let playerKey = '';
+try { playerKey = localStorage.getItem(PLAYER_KEY) || ''; } catch {}
+
+async function leagueFetch(route, payload) {
+  const headers = {Authorization:'Bearer ' + playerKey};
+  const options = {headers, cache:'no-store'};
+  if (payload) {
+    headers['Content-Type'] = 'application/json';
+    options.method = 'POST';
+    options.body = JSON.stringify(payload);
+  }
+  const response = await fetch(LEAGUE_API.replace(/\/$/,'') + route, options);
+  const result = await response.json();
+  if (!response.ok) throw Object.assign(new Error(result.error || 'The league could not be reached.'),{status:response.status});
+  return result;
+}
+
+function renderLeague() {
+  $('leagueToggle').textContent = league ? 'Solo game' : 'Friends league';
+  $('restart').disabled = !!league;
+  $('leagueToggle').disabled = leagueBusy;
+  $('leaguePanel').hidden = !league;
+  $('leagueRefresh').disabled = leagueBusy;
+  if (leagueBusy) {
+    for (const id of ['advance','queue']) $(id).disabled = true;
+    document.querySelectorAll('[data-cancel]').forEach(button => button.disabled = true);
+  }
+  if (!league) return;
+  $('boardDate').textContent = formatDate(dateAt(state.day),longDate);
+  const rows = league.standings.map(entry => {
+    const row = document.createElement('tr');
+    if (entry.you) row.className = 'league-self';
+    const rate = entry.value === null ? null : entry.value / START - 1;
+    const values = [entry.rank ?? '—', entry.name + (entry.you ? ' (you)' : ''),
+      entry.value === null ? '—' : dollars(entry.value), rate === null ? '—' : pct(rate), entry.reached + ' / ' + LAST];
+    for (const [index,value] of values.entries()) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      if (index !== 1) cell.className = 'num' + (index === 3 ? ' ' + colorClass(rate) : '');
+      row.append(cell);
+    }
+    return row;
+  });
+  $('boardRows').replaceChildren(...rows);
+}
+
+function applyLeague(result) {
+  league = result;
+  state = result.state;
+  message = ''; error = false;
+  render();
+}
+
+async function refreshLeague() {
+  if (leagueBusy) return;
+  leagueBusy = true;
+  renderLeague();
+  try {
+    applyLeague(await leagueFetch('/game'));
+    $('leagueStatus').textContent = 'Standings updated.';
+  } catch (failure) {
+    $('leagueStatus').textContent = failure.message;
+  } finally {
+    leagueBusy = false;
+    render();
+  }
+}
+
+async function actInLeague(payload, success) {
+  if (!league || leagueBusy) return;
+  leagueBusy = true;
+  renderLeague();
+  try {
+    const result = await leagueFetch('/action', {...payload, revision:league.revision});
+    applyLeague(result);
+    success(result.notice);
+    $('leagueStatus').textContent = '';
+  } catch (failure) {
+    if (failure.status === 409) {
+      try { applyLeague(await leagueFetch('/game')); } catch {}
+    }
+    $('leagueStatus').textContent = failure.message;
+    if (payload.kind === 'order') { message = failure.message; error = true; }
+  } finally {
+    leagueBusy = false;
+    render();
+  }
+}
+
+$('leagueToggle').addEventListener('click',async () => {
+  if (league) {
+    league = null;
+    state = readAccount(); message = ''; error = false;
+    render();
+    return;
+  }
+  if (playerKey) {
+    leagueBusy = true;
+    renderLeague();
+    try {
+      applyLeague(await leagueFetch('/game'));
+      $('leagueStatus').textContent = '';
+      $('leaguePanel').scrollIntoView({block:'nearest'});
+      return;
+    } catch (failure) {
+      if (failure.status !== 401) { $('leagueJoinFeedback').textContent = failure.message; }
+    } finally { leagueBusy = false; render(); }
+  }
+  $('leagueDialog').showModal();
+});
+$('leagueClose').addEventListener('click',() => $('leagueDialog').close());
+$('leagueRefresh').addEventListener('click',refreshLeague);
+$('leagueJoin').addEventListener('submit',async event => {
+  event.preventDefault();
+  if (leagueBusy) return;
+  leagueBusy = true;
+  $('leagueJoinButton').disabled = true;
+  $('leagueJoinFeedback').textContent = 'Joining league…';
+  if (!playerKey) {
+    playerKey = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2,'0')).join('');
+    try { localStorage.setItem(PLAYER_KEY,playerKey); }
+    catch {
+      playerKey = '';
+      leagueBusy = false;
+      $('leagueJoinButton').disabled = false;
+      $('leagueJoinFeedback').textContent = 'Enable browser storage so that your player key can be saved.';
+      return;
+    }
+  }
+  try {
+    applyLeague(await leagueFetch('/join',{name:$('leagueName').value,code:$('leagueCode').value}));
+    $('leagueJoin').reset();
+    $('leagueJoinFeedback').textContent = '';
+    $('leagueStatus').textContent = '';
+    $('leagueDialog').close();
+    $('leaguePanel').scrollIntoView({block:'nearest'});
+  } catch (failure) {
+    $('leagueJoinFeedback').textContent = failure.message;
+  } finally {
+    leagueBusy = false;
+    $('leagueJoinButton').disabled = false;
+    render();
+  }
+});
+
 $('limitPrice').value = (close(ticker,state.day)/100).toFixed(2);
 render();
 </script>
