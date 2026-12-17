@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Opening Bell</title>
+<link rel="icon" type="image/png" sizes="64x64" href="./bell-favicon.png">
 <meta name="description" content="Follow the real stock market, build a practice portfolio, and play with friends.">
 <link rel="canonical" href="https://davesliozis.github.io/opening-bell/">
 <link rel="apple-touch-icon" sizes="180x180" href="./opening-bell-icon.png">
@@ -20,16 +21,16 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink)}.top,main{max-width:1120px;margin:auto;padding:16px 21px}.top,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px}a{color:inherit}nav a{font-size:14px;text-underline-offset:3px}.hero{min-height:clamp(285px,48vw,490px);background:linear-gradient(90deg,#2c0d2a 0%,#2c0d2a38 62%,transparent),url('./spektra-cover.jpg') right center/cover;border-radius:15px;display:flex;align-items:center;padding:clamp(22px,6vw,65px);color:#fff5fb;margin-bottom:16px}.hero h1{margin:0;font:650 clamp(52px,9vw,106px)/.9 Georgia,serif;letter-spacing:-.065em;max-width:5em}.hero p{font-size:clamp(15px,2vw,20px);margin:17px 0 0;max-width:31ch;line-height:1.4}.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}.choice{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #2c0d2a0a}.choice h2{margin:0 0 5px;font-size:22px}.choice p{margin:0 0 13px;color:var(--muted);line-height:1.45}.choice form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.choice label{display:grid;gap:4px;min-width:160px;font-size:13px;font-weight:700}.choice select,.button{font:inherit;border-radius:7px;border:1px solid var(--line);padding:8px 11px;background:white;color:var(--plum)}.button{display:inline-block;text-decoration:none;font-weight:750;cursor:pointer}.primary{background:var(--yellow);border-color:#cfac09}.alternate{background:#ede5ff;border-color:#c9b7ed}.small-link{font-size:13px;display:inline-block;margin-top:11px;color:var(--muted)}@media(max-width:630px){.choices{grid-template-columns:1fr}.hero{background-position:61% center}.hero h1{font-size:52px}.top,main{padding-left:12px;padding-right:12px}}:focus-visible{outline:3px solid #6e49ab;outline-offset:2px}
 </style>
 <style>
-.how-to-play{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
-.how-to-play summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750;cursor:pointer;list-style:none}
+.how-to-play{grid-column:1 / -1;padding:0}
+.how-to-play summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:inherit;font-weight:750;cursor:pointer;list-style:none}
 .how-to-play summary::-webkit-details-marker{display:none}
 .how-to-play summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:3px}
 .how-to-play[open] summary::after{transform:rotate(225deg)}
-.how-to-play ol{margin:12px 0;padding-left:22px;color:var(--muted);line-height:1.45}
+.how-to-play-body{padding:0 18px 18px;max-width:80ch}
+.how-to-play ol{margin:0 0 12px;padding-left:22px;color:var(--muted);line-height:1.45}
 .how-to-play li+li{margin-top:6px}
 .how-to-play h3{font-size:16px;margin:14px 0 5px}
 .how-to-play p:last-child{margin-bottom:0}
-.choices:has(.how-to-play[open]){align-items:start}
 </style>
 </head>
 <body>
@@ -39,8 +40,11 @@
   <div class="choices">
     <section class="choice"><h2>Individual Portfolio</h2><p>Choose a player to open their watchlist, holdings, and practice orders.</p>
       <form id="portfolioForm"><label>Player<select id="player" required></select></label><button class="button primary" type="submit">Submit</button></form><a class="small-link" href="./replay.html?mode=players">Manage Players</a>
-      <details class="how-to-play">
-        <summary>How to Play</summary>
+    </section>
+    <section class="choice"><h2>Friends League</h2><p>Check your league standings and pick up your group’s historical challenge.</p><a class="button alternate" href="./replay.html?mode=league">Open Friends League</a></section>
+    <details class="choice how-to-play">
+      <summary>How to Play</summary>
+      <div class="how-to-play-body">
         <ol>
           <li>Choose your player and click <strong>Submit</strong>. Each player starts with $10,000 in practice money.</li>
           <li>Browse <strong>Mr. Stockman</strong> or add a company you know to your <strong>Watchlist</strong>. When you’re ready, try <strong>Buy Your First Stock</strong> under <strong>Order Stocks</strong>.</li>
@@ -50,9 +54,8 @@
         <p>You can play without a key. In your portfolio, open <strong>Price Updates</strong> and enter closing prices manually to update holdings and process queued orders.</p>
         <p>For automatic closing prices, sign in to <a href="https://twelvedata.com/">Twelve Data</a> and copy your personal API key. In Opening Bell, open <strong>Price Updates</strong>, paste your key, and click <strong>Connect</strong>. Select <strong>Remember on This Browser</strong> before connecting if you want your portfolio to reconnect automatically on this device.</p>
         <p>Opening Bell checks for published closing prices while your portfolio is open and when you return to it. You can also click <strong>Refresh</strong>. Each player who wants automatic updates should use their own key.</p>
-      </details>
-    </section>
-    <section class="choice"><h2>Friends League</h2><p>Check your league standings and pick up your group’s historical challenge.</p><a class="button alternate" href="./replay.html?mode=league">Open Friends League</a></section>
+      </div>
+    </details>
   </div>
 </main>
 <script>
